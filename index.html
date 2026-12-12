@@ -19,10 +19,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        html, body {
-            height: 100vh;
-            max-height: 100vh;
-            overflow: hidden;
+        html {
             font-size: 16px;
         }
         * {
@@ -69,59 +66,57 @@
 </head>
 <body id="app-body" class="bg-slate-100 text-slate-900 dark:text-slate-100 h-screen max-h-screen flex flex-col justify-between overflow-hidden transition-colors duration-200">
 
-    <!-- COMPACT 50PX SINGLE-ROW TOP APP HEADER -->
-    <header class="bg-slate-950 border-b border-slate-800 px-3 h-[50px] min-h-[50px] max-h-[50px] flex items-center shrink-0 relative z-30">
+    <!-- COMPACT 50PX SINGLE-ROW HEADER -->
+    <header class="h-[50px] bg-slate-950 border-b border-slate-800 px-3 shrink-0 relative z-30 flex items-center">
         <div class="max-w-7xl w-full mx-auto flex items-center justify-between gap-2">
             
-            <!-- BRANDING + COMPACT SUPABASE AUTH STATUS -->
-            <div class="flex items-center gap-2.5 shrink-0">
+            <!-- BRANDING -->
+            <div class="flex items-center gap-2 shrink-0">
                 <div class="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-sm border border-indigo-400 mono">
                     f(x)
                 </div>
                 <div class="flex items-baseline gap-2">
                     <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-none">Funktionsnotering</h1>
-                    <span class="hidden lg:inline text-xs text-indigo-300 font-medium">Matematik 1a</span>
+                    <span class="hidden xl:inline text-xs text-indigo-300 font-medium">Matematik 1a</span>
                 </div>
-                <div class="hidden xl:flex items-center pl-2 border-l border-slate-800 text-xs">
+                <div class="hidden 2xl:flex items-center pl-2 border-l border-slate-800 text-xs">
                     <button id="login-btn" onclick="signInWithGoogle()" class="text-slate-300 hover:text-white underline">Logga in</button>
                     <span id="user-status" class="text-emerald-400 font-medium"></span>
                 </div>
             </div>
 
-            <!-- PILL PHASE TABS, FLOATING REFERENCE PANEL & DARK/LIGHT TOGGLE -->
-            <div class="flex items-center gap-2 justify-end">
-                
-                <!-- PILL-SHAPED PHASE TABS (NO COUNTERS, NO LOCK ICONS) -->
-                <nav class="flex items-center bg-slate-900/90 p-1 rounded-full border border-slate-800 gap-1">
-                    <button id="tab-btn-0" onclick="switchTab(0)" class="tab-btn px-3 py-1 rounded-full text-xs sm:text-sm font-semibold transition bg-indigo-600 text-white shadow-sm shrink-0">
-                        Begrepp
-                    </button>
-                    <button id="tab-btn-1" onclick="switchTab(1)" class="tab-btn px-3 py-1 rounded-full text-xs sm:text-sm font-medium transition text-slate-300 hover:text-white hover:bg-slate-800 shrink-0">
-                        1. Förstå f(x)
-                    </button>
-                    <button id="tab-btn-2" onclick="switchTab(2)" class="tab-btn px-3 py-1 rounded-full text-xs sm:text-sm font-medium transition text-slate-500 cursor-not-allowed opacity-50 shrink-0" disabled>
-                        2. Guidad
-                    </button>
-                    <button id="tab-btn-3" onclick="switchTab(3)" class="tab-btn px-3 py-1 rounded-full text-xs sm:text-sm font-medium transition text-slate-500 cursor-not-allowed opacity-50 shrink-0" disabled>
-                        3. Direkt
-                    </button>
-                    <button id="tab-btn-4" onclick="switchTab(4)" class="tab-btn px-3 py-1 rounded-full text-xs sm:text-sm font-medium transition text-slate-500 cursor-not-allowed opacity-50 shrink-0" disabled>
-                        4. Utmaning
-                    </button>
-                </nav>
+            <!-- PILL-SHAPED PHASE TABS -->
+            <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                <button id="tab-btn-0" onclick="switchTab(0)" class="tab-btn px-3 py-1 rounded-full text-xs sm:text-sm font-semibold transition bg-indigo-600 text-white shadow-sm ring-2 ring-indigo-400/50 shrink-0 cursor-pointer">
+                    Begrepp
+                </button>
+                <button id="tab-btn-1" onclick="switchTab(1)" class="tab-btn px-3 py-1 rounded-full text-xs sm:text-sm font-medium transition bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-800 shrink-0 cursor-pointer">
+                    1. Förstå f(x)
+                </button>
+                <button id="tab-btn-2" onclick="switchTab(2)" class="tab-btn px-3 py-1 rounded-full text-xs sm:text-sm font-medium transition bg-slate-900/50 text-slate-500 border border-slate-800/70 opacity-50 cursor-not-allowed shrink-0" disabled>
+                    2. Guidad
+                </button>
+                <button id="tab-btn-3" onclick="switchTab(3)" class="tab-btn px-3 py-1 rounded-full text-xs sm:text-sm font-medium transition bg-slate-900/50 text-slate-500 border border-slate-800/70 opacity-50 cursor-not-allowed shrink-0" disabled>
+                    3. Direkt
+                </button>
+                <button id="tab-btn-4" onclick="switchTab(4)" class="tab-btn px-3 py-1 rounded-full text-xs sm:text-sm font-medium transition bg-slate-900/50 text-slate-500 border border-slate-800/70 opacity-50 cursor-not-allowed shrink-0" disabled>
+                    4. Utmaning
+                </button>
+            </nav>
 
-                <!-- FLOATING PULL-DOWN RULES / REFERENCE PANEL -->
+            <!-- FLOATING RULES DROPDOWN & THEME TOGGLE -->
+            <div class="flex items-center gap-1.5 shrink-0">
                 <div class="relative" id="parenthesis-guide-wrapper">
                     <button onclick="toggleGuideDropdown(event)" id="guide-dropdown-btn" class="px-2.5 py-1 rounded-full text-xs font-medium border border-indigo-500/60 bg-indigo-950/90 text-indigo-200 hover:bg-indigo-900 transition flex items-center gap-1.5">
                         <i class="fa-solid fa-circle-question text-indigo-400"></i>
-                        <span class="hidden sm:inline">Parentesen?</span>
+                        <span class="hidden sm:inline">Regler</span>
                         <i class="fa-solid fa-chevron-down text-[10px] transition-transform" id="guide-chevron"></i>
                     </button>
 
-                    <!-- CLEAN PULL-DOWN PANEL -->
+                    <!-- FLOATING PULL-DOWN RULES/REFERENCE PANEL -->
                     <div id="guide-dropdown-panel" class="hidden absolute right-0 mt-2 w-[32rem] max-w-[94vw] dark:bg-slate-900 bg-white border-2 border-indigo-500 rounded-2xl p-4 shadow-2xl z-50 text-left space-y-3">
                         <div class="flex justify-between items-center border-b dark:border-slate-800 border-slate-200 pb-2">
-                            <span class="text-sm font-semibold uppercase tracking-wider dark:text-indigo-400 text-indigo-700">Så tolkar du funktionsnotering</span>
+                            <span class="text-sm font-semibold uppercase tracking-wider dark:text-indigo-400 text-indigo-700">Så tolkar du f(x)-notering</span>
                             <button onclick="closeGuideDropdown()" class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 text-base px-1.5">
                                 <i class="fa-solid fa-xmark"></i>
                             </button>
@@ -129,27 +124,27 @@
 
                         <div class="dark:bg-slate-950 bg-indigo-50 border border-indigo-500/40 rounded-xl p-3">
                             <p class="text-sm dark:text-slate-200 text-slate-800">
-                                <strong class="font-bold mono text-indigo-700 dark:text-indigo-300">f(x)</strong>, <strong class="font-bold mono text-indigo-700 dark:text-indigo-300">K(x)</strong> och <strong class="font-bold mono text-indigo-700 dark:text-indigo-300">V(t)</strong> är olika sätt att skriva <strong class="font-bold mono">y</strong>.
+                                <strong class="font-bold mono text-indigo-700 dark:text-indigo-300">f(x)</strong>, <strong class="font-bold mono text-indigo-700 dark:text-indigo-300">K(x)</strong> eller <strong class="font-bold mono text-indigo-700 dark:text-indigo-300">V(t)</strong> är ett annat sätt att skriva <strong class="font-bold mono">y</strong>.
                             </p>
                         </div>
 
                         <div class="dark:bg-slate-950 bg-blue-50 border border-blue-500/50 rounded-xl p-3 space-y-1">
                             <div class="text-sm font-semibold dark:text-blue-400 text-blue-700 flex items-center justify-between gap-2">
-                                <span>1. Tal i parentesen → x är givet</span>
+                                <span>1. Tal i parentesen → du har x</span>
                                 <span class="px-2.5 py-0.5 rounded-lg dark:bg-blue-500/20 bg-blue-100 dark:text-blue-300 text-blue-800 text-sm font-bold shrink-0 mono">Bestäm f(5)</span>
                             </div>
                             <p class="text-sm dark:text-slate-200 text-slate-800 leading-snug">
-                                Vad är <strong class="font-semibold">y</strong> när <strong class="font-semibold">x = 5</strong>? Starta på <strong class="font-semibold">x-axeln</strong>.
+                                Jag har <strong class="font-semibold">x = 5</strong>, och söker <strong class="font-semibold">y</strong>. Starta på <strong class="font-semibold">x-axeln</strong>.
                             </p>
                         </div>
 
                         <div class="dark:bg-slate-950 bg-rose-50 border border-rose-500/50 rounded-xl p-3 space-y-1">
                             <div class="text-sm font-semibold dark:text-rose-400 text-rose-700 flex items-center justify-between gap-2">
-                                <span>2. Bokstav i parentesen → y är givet</span>
+                                <span>2. Bokstav i parentesen → du har y</span>
                                 <span class="px-2.5 py-0.5 rounded-lg dark:bg-rose-500/20 bg-rose-100 dark:text-rose-300 text-rose-800 text-sm font-bold shrink-0 mono">K(x) = 8</span>
                             </div>
                             <p class="text-sm dark:text-slate-200 text-slate-800 leading-snug">
-                                Vad är <strong class="font-semibold">x</strong> när <strong class="font-semibold">y = 8</strong>? Starta på <strong class="font-semibold">y-axeln</strong>.
+                                Jag har <strong class="font-semibold">y = 8</strong>, och söker <strong class="font-semibold">x</strong>. Starta på <strong class="font-semibold">y-axeln</strong>.
                             </p>
                         </div>
                     </div>
@@ -164,11 +159,11 @@
         </div>
     </header>
 
-    <!-- MAIN SINGLE-SCREEN CONTAINER (100VH - 50PX HEADER, ZERO SCROLL) -->
+    <!-- MAIN SINGLE-SCREEN CONTAINER -->
     <main class="flex-1 min-h-0 max-w-7xl w-full mx-auto px-3 py-2 overflow-hidden flex flex-col">
 
         <!-- ================================================================= -->
-        <!-- FLIK 0: BEGREPP & GRAF                                            -->
+        <!-- FLIK 0: BEGREPP & GRAF (DEMO FAS)                                 -->
         <!-- ================================================================= -->
         <section id="tab-content-0" class="tab-content flex-1 min-h-0 flex flex-col">
             <div class="dark:bg-slate-950 bg-white rounded-2xl p-3 border dark:border-slate-800 border-slate-300 flex flex-col justify-between flex-1 min-h-0 shadow-sm gap-2 overflow-hidden">
@@ -220,16 +215,15 @@
                         <div class="flex flex-col flex-1 min-h-0 overflow-hidden">
                             <div class="flex justify-between items-center mb-1 shrink-0">
                                 <span class="text-sm font-semibold dark:text-amber-300 text-amber-800 uppercase tracking-wider">Värdetabell</span>
-                                <span class="text-xs font-normal dark:text-slate-400 text-slate-600">Klicka på en rad för att flytta punkten</span>
                             </div>
 
                             <div class="overflow-y-auto flex-1 min-h-0 rounded-xl border border-slate-300 dark:border-slate-800 shadow-inner">
                                 <table class="w-full text-sm text-left border-collapse">
                                     <thead class="sticky top-0 bg-slate-200 dark:bg-slate-900 text-slate-700 dark:text-slate-300 font-semibold text-xs tracking-wide border-b border-slate-300 dark:border-slate-800">
                                         <tr>
-                                            <th class="p-1.5 text-center w-20 text-sky-700 dark:text-sky-400 mono">x</th>
-                                            <th class="p-1.5 text-center" id="table-calc-header">Beräkning: f(x) = 2x + 1</th>
-                                            <th class="p-1.5 text-center w-24 text-rose-700 dark:text-rose-400 mono" id="table-out-header">f(x)</th>
+                                            <th class="p-1.5 text-center w-20 text-sky-700 dark:text-sky-400">x</th>
+                                            <th class="p-1.5 text-center" id="table-calc-header">f(x) = 2x + 1</th>
+                                            <th class="p-1.5 text-center w-24 text-rose-700 dark:text-rose-400" id="table-out-header">f(x)</th>
                                         </tr>
                                     </thead>
                                     <tbody id="table-body" class="divide-y divide-slate-200 dark:divide-slate-800/60 text-center font-normal">
@@ -240,7 +234,7 @@
 
                         <!-- LIVE CALCULATION CALLOUT BANNER -->
                         <div class="dark:bg-indigo-950/50 bg-indigo-50 border border-indigo-300 dark:border-indigo-800/70 rounded-xl px-3 py-2 text-sm flex items-center justify-between shrink-0">
-                            <span class="font-normal text-slate-700 dark:text-slate-300">Aktiv beräkning:</span>
+                            <span class="font-normal text-slate-700 dark:text-slate-300">Beräkning:</span>
                             <span class="font-bold text-amber-700 dark:text-amber-300 text-base mono" id="live-calc-callout">f(3) = 2 · (3) + 1 = 7</span>
                         </div>
                     </div>
@@ -250,7 +244,7 @@
         </section>
 
         <!-- ================================================================= -->
-        <!-- FLIK 1: FAS 1 — FÖRSTÅ f(x) (2 + 4 + 4 = 10 UPPGIFTER)            -->
+        <!-- FLIK 1: FAS 1 — FÖRSTÅ & ÖVERSÄTT f(x) (2 + 4 + 4 = 10 UPPGIFTER)  -->
         <!-- ================================================================= -->
         <section id="tab-content-1" class="tab-content flex-1 min-h-0 flex flex-col justify-between gap-2 hidden">
             
@@ -265,32 +259,31 @@
                     </h2>
                 </div>
                 <div class="dark:bg-slate-900 bg-slate-100 border dark:border-slate-700 border-slate-300 px-3 py-0.5 rounded-lg text-sm font-semibold dark:text-amber-300 text-amber-800" id="f1-score">
-                    Framsteg: 0 / 10
+                    0 / 10
                 </div>
             </div>
 
             <!-- CENTERED CARD -->
             <div class="flex-1 min-h-0 flex items-center justify-center overflow-hidden">
-                <div class="w-full max-w-3xl dark:bg-slate-950 bg-white rounded-2xl p-4 sm:p-5 border dark:border-slate-800 border-slate-300 shadow-md flex flex-col items-center text-center justify-center gap-3.5 max-h-full">
+                <div class="w-full max-w-3xl dark:bg-slate-950 bg-white rounded-2xl p-5 border dark:border-slate-800 border-slate-300 shadow-md flex flex-col items-center text-center justify-center gap-4 max-h-full">
 
                     <!-- ========================================================= -->
                     <!-- TYPE 1 (Q1–Q2): CLICK ALL WAYS TO WRITE y (8 TILES)       -->
                     <!-- ========================================================= -->
-                    <div id="f1-type1-box" class="w-full space-y-3.5">
-                        <div class="border-b dark:border-slate-800 border-slate-200 pb-2.5">
+                    <div id="f1-type1-box" class="w-full space-y-4">
+                        <div class="border-b dark:border-slate-800 border-slate-200 pb-3">
                             <h3 class="text-xl sm:text-2xl font-bold dark:text-white text-slate-900">
                                 Klicka på <span class="underline decoration-indigo-500 decoration-2">alla</span> uttryck som är ett annat sätt att skriva <span class="text-rose-600 dark:text-rose-400 mono">y</span>
                             </h3>
                         </div>
 
-                        <!-- 4x2 GRID OF 8 EXPRESSIONS -->
                         <div id="f1-t1-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-2xl mx-auto">
                         </div>
 
                         <div class="pt-1 flex justify-center">
                             <button id="f1-t1-check-btn" onclick="checkFas1Type1()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-6 py-2 rounded-xl text-base transition shadow flex items-center gap-2">
                                 <i class="fa-solid fa-check"></i>
-                                <span>Kontrollera val</span>
+                                <span>Kontrollera</span>
                             </button>
                         </div>
                     </div>
@@ -298,20 +291,20 @@
                     <!-- ========================================================= -->
                     <!-- TYPE 2 (Q3–Q6): RAPID-FIRE GIVEN x OR y                   -->
                     <!-- ========================================================= -->
-                    <div id="f1-type3-box" class="hidden w-full space-y-4">
+                    <div id="f1-type2-rapid-box" class="hidden w-full space-y-4">
                         <div class="border-b dark:border-slate-800 border-slate-200 pb-3">
-                            <div id="f1-prompt-title" class="text-2xl sm:text-3xl font-bold dark:text-amber-300 text-slate-900">
+                            <div id="f1-prompt-title" class="text-2xl sm:text-3xl font-bold dark:text-amber-300 text-slate-900 mono">
                                 Bestäm f(4)
                             </div>
                         </div>
 
-                        <div class="w-full space-y-2.5">
-                            <div class="text-lg font-medium dark:text-slate-200 text-slate-800">Vilket värde är givet?</div>
+                        <div class="w-full space-y-3">
+                            <div class="text-lg font-medium dark:text-slate-200 text-slate-800">Vilket värde har du?</div>
                             <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto">
-                                <button id="f1-btn-x" onclick="answerFas1Type3('givenX')" class="py-3 px-6 rounded-xl border-2 dark:border-slate-700 border-slate-300 dark:bg-slate-900 bg-slate-50 text-slate-900 dark:text-white hover:border-indigo-500 hover:bg-indigo-600 hover:text-white text-3xl font-bold transition shadow-sm mono">
+                                <button id="f1-btn-x" onclick="answerFas1Rapid('givenX')" class="py-3 px-6 rounded-xl border-2 dark:border-slate-700 border-slate-300 dark:bg-slate-900 bg-slate-50 text-slate-900 dark:text-white hover:border-indigo-500 hover:bg-indigo-600 hover:text-white text-3xl font-bold transition shadow-sm mono">
                                     x
                                 </button>
-                                <button id="f1-btn-y" onclick="answerFas1Type3('givenY')" class="py-3 px-6 rounded-xl border-2 dark:border-slate-700 border-slate-300 dark:bg-slate-900 bg-slate-50 text-slate-900 dark:text-white hover:border-indigo-500 hover:bg-indigo-600 hover:text-white text-3xl font-bold transition shadow-sm mono">
+                                <button id="f1-btn-y" onclick="answerFas1Rapid('givenY')" class="py-3 px-6 rounded-xl border-2 dark:border-slate-700 border-slate-300 dark:bg-slate-900 bg-slate-50 text-slate-900 dark:text-white hover:border-indigo-500 hover:bg-indigo-600 hover:text-white text-3xl font-bold transition shadow-sm mono">
                                     y
                                 </button>
                             </div>
@@ -319,33 +312,33 @@
                     </div>
 
                     <!-- ========================================================= -->
-                    <!-- TYPE 3 (Q7–Q10): TRANSLATE TO x AND y                     -->
+                    <!-- TYPE 3 (Q7–Q10): TRANSLATE ("Jag har ... och söker ...")  -->
                     <!-- ========================================================= -->
-                    <div id="f1-type2-box" class="hidden w-full space-y-4">
+                    <div id="f1-type3-translate-box" class="hidden w-full space-y-4">
                         <div class="border-b dark:border-slate-800 border-slate-200 pb-3">
-                            <div id="f1-t2-prompt" class="text-2xl sm:text-3xl font-bold dark:text-amber-300 text-slate-900">
+                            <div id="f1-t2-prompt" class="text-2xl sm:text-3xl font-bold dark:text-amber-300 text-slate-900 mono">
                                 Bestäm f(5)
                             </div>
                         </div>
 
                         <div class="dark:bg-slate-900 bg-slate-100 border dark:border-slate-800 border-slate-300 rounded-2xl p-4 max-w-xl mx-auto">
-                            <div class="text-lg sm:text-xl font-medium dark:text-slate-100 text-slate-900 flex flex-wrap items-center justify-center gap-2.5 leading-relaxed">
-                                <span>Vad är</span>
-                                <span class="inline-flex rounded-xl overflow-hidden border-2 dark:border-slate-700 border-slate-300 shadow-sm">
-                                    <button type="button" id="f1-t2-find-x" onclick="selectFas1T2Slot('find', 'x')" class="px-4 py-1 text-xl font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white hover:bg-indigo-600 hover:text-white transition mono">x</button>
-                                    <button type="button" id="f1-t2-find-y" onclick="selectFas1T2Slot('find', 'y')" class="px-4 py-1 text-xl font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white border-l dark:border-slate-700 border-slate-300 hover:bg-indigo-600 hover:text-white transition mono">y</button>
-                                </span>
-                                <span>när</span>
+                            <div class="text-lg sm:text-xl font-medium dark:text-slate-100 text-slate-900 flex flex-wrap items-center justify-center gap-2 leading-relaxed">
+                                <span>Jag har</span>
                                 <span class="inline-flex rounded-xl overflow-hidden border-2 dark:border-slate-700 border-slate-300 shadow-sm">
                                     <button type="button" id="f1-t2-given-x" onclick="selectFas1T2Slot('given', 'x')" class="px-4 py-1 text-xl font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white hover:bg-indigo-600 hover:text-white transition mono">x</button>
                                     <button type="button" id="f1-t2-given-y" onclick="selectFas1T2Slot('given', 'y')" class="px-4 py-1 text-xl font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white border-l dark:border-slate-700 border-slate-300 hover:bg-indigo-600 hover:text-white transition mono">y</button>
                                 </span>
-                                <span>= <strong id="f1-t2-num" class="font-bold mono text-indigo-700 dark:text-indigo-300">5</strong>?</span>
+                                <span>= <strong id="f1-t2-num" class="font-bold mono text-indigo-700 dark:text-indigo-300">5</strong>, och söker</span>
+                                <span class="inline-flex rounded-xl overflow-hidden border-2 dark:border-slate-700 border-slate-300 shadow-sm">
+                                    <button type="button" id="f1-t2-find-x" onclick="selectFas1T2Slot('find', 'x')" class="px-4 py-1 text-xl font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white hover:bg-indigo-600 hover:text-white transition mono">x</button>
+                                    <button type="button" id="f1-t2-find-y" onclick="selectFas1T2Slot('find', 'y')" class="px-4 py-1 text-xl font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white border-l dark:border-slate-700 border-slate-300 hover:bg-indigo-600 hover:text-white transition mono">y</button>
+                                </span>
+                                <span>.</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- SHARED FEEDBACK & ENTER-TO-NEXT -->
+                    <!-- SHARED FEEDBACK & NEXT BUTTON -->
                     <div id="f1-feedback-box" class="hidden w-full rounded-xl px-4 py-2.5 text-base font-medium flex items-center justify-between gap-2 text-left">
                         <span id="f1-feedback-text"></span>
                         <button id="f1-next-btn" onclick="nextFas1Question()" class="hidden bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-4 py-1.5 rounded-lg text-sm transition shadow flex items-center gap-1.5 shrink-0">
@@ -353,23 +346,20 @@
                         </button>
                     </div>
 
-                    <!-- MILESTONE CHOICE BANNER (10 / 10) -->
+                    <!-- MILESTONE CHOICE BANNER (10 / 10): FORTSÄTT TRÄNA LEFT, GÅ TILL RIGHT -->
                     <div id="f1-milestone-banner" class="hidden w-full dark:bg-emerald-950/90 bg-emerald-100 border-2 border-emerald-500 rounded-2xl p-3.5 text-left space-y-2.5">
                         <div class="font-bold dark:text-emerald-400 text-emerald-800 text-lg flex items-center gap-2">
                             <i class="fa-solid fa-circle-check text-lg"></i>
-                            <span>Fas 1 avklarad!</span>
+                            <span>Fas 1 avklarad</span>
                         </div>
-                        <p class="text-sm dark:text-emerald-100 text-emerald-950 font-normal">
-                            Fas 2 är nu upplåst. Vill du gå vidare eller fortsätta träna här?
-                        </p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <button onclick="continueFas1Practice()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2 px-3 rounded-xl text-sm transition shadow flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-rotate-right"></i>
+                                <span>Fortsätt träna</span>
+                            </button>
                             <button onclick="switchTab(2)" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold py-2 px-3 rounded-xl text-sm transition shadow flex items-center justify-center gap-1.5">
                                 <span>Gå till 2. Guidad</span>
                                 <i class="fa-solid fa-arrow-right"></i>
-                            </button>
-                            <button onclick="continueFas1Practice()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2 px-3 rounded-xl text-sm transition shadow flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-rotate-right"></i>
-                                <span>Fortsätt träna här</span>
                             </button>
                         </div>
                     </div>
@@ -379,27 +369,27 @@
         </section>
 
         <!-- ================================================================= -->
-        <!-- FLIK 2: FAS 2 — GUIDAD GRAFAVLÄSNING                              -->
+        <!-- FLIK 2: FAS 2 — GUIDAD (5 GRAFUPPGIFTER + 1 ARBETSORDNING = 6)     -->
         <!-- ================================================================= -->
         <section id="tab-content-2" class="tab-content flex-1 min-h-0 flex flex-col justify-between gap-2 hidden">
             
             <!-- COMPACT HEADER -->
             <div class="dark:bg-slate-950 bg-white border dark:border-slate-800 border-slate-300 rounded-xl px-3.5 py-1.5 flex justify-between items-center shrink-0 shadow-sm">
                 <div class="flex items-center gap-2">
-                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider dark:text-indigo-400 text-indigo-600">Fas 2 • Guidad</span>
+                    <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider dark:text-indigo-400 text-indigo-600">2. Guidad</span>
                     <span id="g1-curve-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-700">
                         Rät linje
                     </span>
                 </div>
                 <div class="dark:bg-slate-900 bg-slate-100 border dark:border-slate-700 border-slate-300 px-3 py-0.5 rounded-lg text-sm font-semibold dark:text-amber-300 text-amber-800" id="g1-score">
-                    Framsteg: 0 / 6
+                    0 / 6
                 </div>
             </div>
 
-            <!-- MAIN 2-COLUMN WORKSPACE -->
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 flex-1 min-h-0 items-stretch overflow-hidden">
+            <!-- MAIN 2-COLUMN WORKSPACE FOR GRAPH TASKS (Q1–Q5) -->
+            <div id="g1-graph-workspace" class="grid grid-cols-1 md:grid-cols-12 gap-3 flex-1 min-h-0 items-stretch overflow-hidden">
                 
-                <!-- LEFT COLUMN: INTERACTIVE SVG GRAPH -->
+                <!-- LEFT COLUMN: INTERACTIVE CLICK-TO-CONNECT SVG GRAPH -->
                 <div class="md:col-span-5 dark:bg-slate-950 bg-white rounded-2xl p-2.5 border dark:border-slate-800 border-slate-300 flex flex-col justify-between items-center shadow-sm min-h-0 overflow-hidden">
                     <div class="w-full flex justify-between items-center shrink-0 px-1">
                         <span class="text-xs sm:text-sm font-semibold dark:text-indigo-300 text-indigo-700" id="g1-graph-instruction">
@@ -413,142 +403,197 @@
                     <div id="g1-svg-container" class="w-full aspect-square max-h-[330px] max-w-[330px] mx-auto my-auto dark:bg-slate-900 bg-white rounded-2xl overflow-hidden border dark:border-slate-800 border-slate-300 shadow-inner flex items-center justify-center">
                     </div>
 
-                    <div class="text-xs text-center dark:text-slate-400 text-slate-600 font-normal shrink-0" id="g1-canvas-hint">
-                        Välj vad uppgiften frågar efter i steg 1.
-                    </div>
+                    <div class="h-1 shrink-0"></div>
                 </div>
 
-                <!-- RIGHT COLUMN: 5-STEP WORKFLOW -->
+                <!-- RIGHT COLUMN: 5-STEP CLICK-TO-CONNECT WORKFLOW -->
                 <div class="md:col-span-7 dark:bg-slate-950 bg-white rounded-2xl p-3 border dark:border-slate-800 border-slate-300 flex flex-col justify-between min-h-0 shadow-sm gap-1.5 overflow-hidden">
                     
                     <div class="space-y-1.5">
-                        <!-- PROMPT HEADER (NO PARENTHETICAL HINT) -->
-                        <div class="border-b dark:border-slate-800 border-slate-200 pb-1.5">
-                            <h2 class="text-xl sm:text-2xl font-bold dark:text-amber-300 text-slate-900" id="g1-prompt-title">
+                        <!-- DIRECT PROMPT HEADER -->
+                        <div class="border-b dark:border-slate-800 border-slate-200 pb-1.5 flex items-baseline justify-between gap-2">
+                            <h2 class="text-xl sm:text-2xl font-bold dark:text-amber-300 text-slate-900 mono" id="g1-prompt-title">
                                 Bestäm f(3)
                             </h2>
                         </div>
 
-                        <!-- STEP 1: STUDENT TRANSLATES THE QUESTION THEMSELVES -->
+                        <!-- STEP 1: STUDENT TRANSLATES THE QUESTION & ENTERS GIVEN VALUE -->
                         <div id="g1-step-1-box" class="dark:bg-slate-900 bg-slate-100 border-2 border-indigo-500 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2 flex-wrap">
-                            <div class="text-sm sm:text-base font-medium dark:text-white text-slate-900 flex items-center gap-2 flex-wrap">
+                            <div class="text-sm sm:text-base font-medium dark:text-white text-slate-900 flex items-center gap-1.5 flex-wrap">
                                 <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center font-bold shrink-0">1</span>
-                                <span>Vad är</span>
-                                <span class="inline-flex rounded-lg overflow-hidden border dark:border-slate-700 border-slate-300 shadow-sm">
-                                    <button type="button" id="g1-s1-find-x" onclick="selectG1Step1Slot('find', 'x')" class="px-2.5 py-0.5 text-sm sm:text-base font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white hover:bg-indigo-600 hover:text-white transition mono">x</button>
-                                    <button type="button" id="g1-s1-find-y" onclick="selectG1Step1Slot('find', 'y')" class="px-2.5 py-0.5 text-sm sm:text-base font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white border-l dark:border-slate-700 border-slate-300 hover:bg-indigo-600 hover:text-white transition mono">y</button>
+                                <span>Jag har</span>
+                                <span class="inline-flex rounded-lg overflow-hidden border dark:border-slate-700 border-slate-300">
+                                    <button type="button" id="g1-s1-given-x" onclick="selectG1Step1Slot('given', 'x')" class="px-2.5 py-0.5 text-sm font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white hover:bg-indigo-600 hover:text-white transition mono">x</button>
+                                    <button type="button" id="g1-s1-given-y" onclick="selectG1Step1Slot('given', 'y')" class="px-2.5 py-0.5 text-sm font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white border-l dark:border-slate-700 border-slate-300 hover:bg-indigo-600 hover:text-white transition mono">y</button>
                                 </span>
-                                <span>när</span>
-                                <span class="inline-flex rounded-lg overflow-hidden border dark:border-slate-700 border-slate-300 shadow-sm">
-                                    <button type="button" id="g1-s1-given-x" onclick="selectG1Step1Slot('given', 'x')" class="px-2.5 py-0.5 text-sm sm:text-base font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white hover:bg-indigo-600 hover:text-white transition mono">x</button>
-                                    <button type="button" id="g1-s1-given-y" onclick="selectG1Step1Slot('given', 'y')" class="px-2.5 py-0.5 text-sm sm:text-base font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white border-l dark:border-slate-700 border-slate-300 hover:bg-indigo-600 hover:text-white transition mono">y</button>
+                                <span>=</span>
+                                <input type="text" id="g1-s1-val-input" autocomplete="off" inputmode="numeric"
+                                       class="w-12 dark:bg-slate-950 bg-white border dark:border-slate-700 border-slate-300 dark:text-white text-slate-900 font-bold text-sm rounded-lg px-1.5 py-0.5 text-center outline-none focus:border-indigo-500 mono">
+                                <span>, och söker</span>
+                                <span class="inline-flex rounded-lg overflow-hidden border dark:border-slate-700 border-slate-300">
+                                    <button type="button" id="g1-s1-find-x" onclick="selectG1Step1Slot('find', 'x')" class="px-2.5 py-0.5 text-sm font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white hover:bg-indigo-600 hover:text-white transition mono">x</button>
+                                    <button type="button" id="g1-s1-find-y" onclick="selectG1Step1Slot('find', 'y')" class="px-2.5 py-0.5 text-sm font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white border-l dark:border-slate-700 border-slate-300 hover:bg-indigo-600 hover:text-white transition mono">y</button>
                                 </span>
-                                <span>= <strong id="g1-s1-num" class="font-bold mono text-indigo-700 dark:text-indigo-300">3</strong>?</span>
+                                <span>.</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" id="g1-step1-check-btn" onclick="validateG1Step1()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-2.5 py-1 rounded-md transition">
+                                    OK
+                                </button>
+                                <span id="g1-step1-badge" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-md bg-emerald-500 text-slate-950 mono shrink-0"></span>
                             </div>
                         </div>
 
-                        <!-- STEP 2: CLICK GIVEN VALUE ON THE CORRECT AXIS YOURSELF -->
+                        <!-- STEP 2: STUDENT DECIDES WHERE TO CLICK ON THE AXIS THEMSELVES -->
                         <div id="g1-step-2-box" class="dark:bg-slate-900 bg-slate-100 border dark:border-slate-800 border-slate-300 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2 opacity-40 pointer-events-none transition">
                             <div class="text-sm sm:text-base font-medium dark:text-white text-slate-900 flex items-center gap-2">
                                 <span class="w-5 h-5 rounded-full bg-slate-600 text-white text-xs flex items-center justify-center font-bold shrink-0">2</span>
-                                <span id="g1-step2-text">Klicka på det givna värdet på rätt axel</span>
+                                <span id="g1-step2-text">Klicka på värdet du har på rätt axel</span>
                             </div>
-                            <span id="g1-step2-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-md dark:bg-slate-800 bg-slate-200 dark:text-slate-300 text-slate-700 mono shrink-0">
-                                —
-                            </span>
+                            <span id="g1-step2-badge" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-md bg-emerald-500 text-slate-950 mono shrink-0"></span>
                         </div>
 
-                        <!-- STEP 3: CLICK THE POINT ON THE CURVE TO DRAW LINE THERE -->
+                        <!-- STEP 3: CLICK POINT ON CURVE TO DRAW A LINE THERE -->
                         <div id="g1-step-3-box" class="dark:bg-slate-900 bg-slate-100 border dark:border-slate-800 border-slate-300 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2 opacity-40 pointer-events-none transition">
                             <div class="text-sm sm:text-base font-medium dark:text-white text-slate-900 flex items-center gap-2">
                                 <span class="w-5 h-5 rounded-full bg-slate-600 text-white text-xs flex items-center justify-center font-bold shrink-0">3</span>
                                 <span>Klicka på punkten på kurvan för att dra en linje dit</span>
                             </div>
-                            <span id="g1-step3-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-md dark:bg-slate-800 bg-slate-200 dark:text-slate-300 text-slate-700 mono shrink-0">
-                                —
-                            </span>
+                            <span id="g1-step3-badge" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-md bg-emerald-500 text-slate-950 mono shrink-0"></span>
                         </div>
 
                         <!-- STEP 4: CLICK OPPOSITE AXIS TO READ RESULT -->
                         <div id="g1-step-4-box" class="dark:bg-slate-900 bg-slate-100 border dark:border-slate-800 border-slate-300 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2 opacity-40 pointer-events-none transition">
                             <div class="text-sm sm:text-base font-medium dark:text-white text-slate-900 flex items-center gap-2">
                                 <span class="w-5 h-5 rounded-full bg-slate-600 text-white text-xs flex items-center justify-center font-bold shrink-0">4</span>
-                                <span id="g1-step4-text">Klicka på motsatt axel för att läsa av svaret</span>
+                                <span id="g1-step4-text">Klicka på den andra axeln för att läsa av svaret</span>
                             </div>
-                            <span id="g1-step4-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-md dark:bg-slate-800 bg-slate-200 dark:text-slate-300 text-slate-700 mono shrink-0">
-                                —
-                            </span>
+                            <span id="g1-step4-badge" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-md bg-emerald-500 text-slate-950 mono shrink-0"></span>
                         </div>
 
-                        <!-- STEP 5: WRITE FINAL NOTATION ANSWER (NO PLACEHOLDER) -->
+                        <!-- STEP 5: WRITE FINAL NOTATION ANSWER (FAST BUTTONS LEFT-ALIGNED BELOW INPUT) -->
                         <div id="g1-step-5-box" class="dark:bg-slate-900 bg-slate-100 border dark:border-slate-800 border-slate-300 rounded-xl px-3 py-2 space-y-1.5 opacity-40 pointer-events-none transition">
-                            <div class="flex items-center justify-between gap-2 flex-wrap">
-                                <div class="text-sm sm:text-base font-medium dark:text-white text-slate-900 flex items-center gap-2">
-                                    <span class="w-5 h-5 rounded-full bg-slate-600 text-white text-xs flex items-center justify-center font-bold shrink-0">5</span>
-                                    <span>Skriv svaret med funktionsnotering:</span>
-                                </div>
-                                <div class="flex gap-1 items-center text-xs">
-                                    <button type="button" onclick="insertG1Symbol('−')" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded-md font-bold transition mono">−</button>
-                                    <button type="button" onclick="insertG1FuncNotation()" id="g1-dyn-func-btn" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded-md font-bold transition mono">f() =</button>
-                                    <button type="button" onclick="insertG1XNotation()" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded-md font-bold transition mono">x =</button>
-                                </div>
+                            <div class="text-sm sm:text-base font-medium dark:text-white text-slate-900 flex items-center gap-2">
+                                <span class="w-5 h-5 rounded-full bg-slate-600 text-white text-xs flex items-center justify-center font-bold shrink-0">5</span>
+                                <span>Skriv svaret med funktionsnotering:</span>
                             </div>
 
                             <div class="flex items-center gap-2">
                                 <input type="text" id="g1-final-input" autocomplete="off"
-                                       class="w-56 dark:bg-slate-950 bg-white border dark:border-slate-700 border-slate-300 dark:text-white text-slate-900 font-bold text-lg rounded-lg px-3 py-1 outline-none focus:border-indigo-500 mono">
+                                       class="w-48 sm:w-56 dark:bg-slate-950 bg-white border dark:border-slate-700 border-slate-300 dark:text-white text-slate-900 font-bold text-lg rounded-lg px-3 py-1 outline-none focus:border-indigo-500 mono">
                                 <button onclick="submitG1FinalAnswer()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm px-4 py-1.5 rounded-lg transition shadow">
                                     Svara
                                 </button>
+                            </div>
+
+                            <div class="flex gap-1.5 justify-start">
+                                <button type="button" onclick="insertG1Symbol('−')" class="px-3 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded-md font-bold text-sm transition mono">−</button>
+                                <button type="button" onclick="insertG1FuncNotation()" id="g1-dyn-func-btn" class="px-3 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded-md font-bold text-sm transition mono">f() =</button>
+                                <button type="button" onclick="insertG1XNotation()" class="px-3 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded-md font-bold text-sm transition mono">x =</button>
                             </div>
                         </div>
                     </div>
 
                     <!-- FEEDBACK BANNER -->
-                    <div id="g1-feedback-banner" class="hidden dark:bg-slate-900 bg-slate-100 border rounded-xl px-3 py-2 text-sm space-y-1 shrink-0">
+                    <div id="g1-feedback-banner" class="hidden dark:bg-slate-900 bg-slate-100 border rounded-xl px-3 py-2 text-sm flex items-center justify-between gap-2 shrink-0">
                         <div id="g1-feedback-text" class="font-medium"></div>
-                        <div id="g1-next-row" class="pt-1 border-t dark:border-slate-800 border-slate-300 flex justify-between items-center">
-                            <span class="text-emerald-700 dark:text-emerald-400 text-xs">Tryck Enter eller klicka:</span>
+                        <div id="g1-next-row" class="shrink-0">
                             <button onclick="generateNextFas2Question()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-3.5 py-1 rounded-lg text-xs sm:text-sm transition shadow flex items-center gap-1">
                                 <span>Nästa</span> <i class="fa-solid fa-arrow-right"></i>
                             </button>
                         </div>
                     </div>
 
-                    <!-- MILESTONE CHOICE BANNER (6 / 6) -->
-                    <div id="g1-milestone-banner" class="hidden dark:bg-emerald-950/90 bg-emerald-100 border-2 border-emerald-500 rounded-xl p-2.5 text-sm dark:text-emerald-100 text-emerald-900 space-y-2 shadow-lg shrink-0">
+                    <!-- FOLLOW-UP COMPREHENSION CHECK (FAS 2) -->
+                    <div id="g1-followup-box" class="hidden dark:bg-indigo-950/70 bg-indigo-50 border border-indigo-400 dark:border-indigo-700 rounded-xl px-3 py-2 text-xs sm:text-sm flex items-center justify-between gap-2 flex-wrap shrink-0">
+                        <div class="dark:text-slate-100 text-slate-900 font-medium flex items-center gap-1.5 flex-wrap leading-relaxed">
+                            <span id="g1-fu-text"></span>
+                            <span class="mono font-semibold">x =</span>
+                            <input type="text" id="g1-fu-x" autocomplete="off" inputmode="numeric"
+                                   class="w-11 dark:bg-slate-950 bg-white border dark:border-slate-700 border-slate-300 dark:text-white text-slate-900 font-bold text-sm rounded-md px-1 py-0.5 text-center outline-none focus:border-indigo-500 mono">
+                            <span>är</span>
+                            <span class="mono font-semibold">y =</span>
+                            <input type="text" id="g1-fu-y" autocomplete="off" inputmode="numeric"
+                                   class="w-11 dark:bg-slate-950 bg-white border dark:border-slate-700 border-slate-300 dark:text-white text-slate-900 font-bold text-sm rounded-md px-1 py-0.5 text-center outline-none focus:border-indigo-500 mono">
+                            <span>.</span>
+                        </div>
+                        <button type="button" id="g1-fu-btn" onclick="checkG1FollowUp()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-3 py-1 rounded-lg text-xs transition shadow shrink-0">
+                            OK
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- QUESTION 6 OF 6: PROCEDURAL SEQUENCING / ARBETSORDNING (CLICK-TO-ORDER) -->
+            <div id="g1-order-workspace" class="hidden flex-1 min-h-0 flex items-center justify-center overflow-hidden">
+                <div class="w-full max-w-4xl dark:bg-slate-950 bg-white rounded-2xl p-4 sm:p-5 border dark:border-slate-800 border-slate-300 shadow-md flex flex-col justify-between gap-3 max-h-full">
+                    <div class="border-b dark:border-slate-800 border-slate-200 pb-2 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-xs font-semibold uppercase tracking-wider dark:text-indigo-400 text-indigo-600">Arbetsgång • Uppgift 6 av 6</div>
+                            <h3 class="text-lg sm:text-xl font-bold dark:text-white text-slate-900">
+                                Klicka på stegen i rätt ordning för att läsa av en graf
+                            </h3>
+                        </div>
+                        <button onclick="resetG1OrderTask()" class="px-3 py-1 rounded-lg text-xs font-semibold dark:bg-slate-800 bg-slate-200 dark:text-slate-300 text-slate-700 hover:opacity-80 transition">
+                            Nollställ
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 min-h-0 overflow-hidden">
+                        <!-- LEFT: SHUFFLED AVAILABLE STEP TILES -->
+                        <div class="flex flex-col gap-2 justify-center">
+                            <span class="text-xs font-semibold uppercase tracking-wider dark:text-slate-400 text-slate-500">Tillgängliga steg</span>
+                            <div id="g1-order-pool" class="space-y-2">
+                            </div>
+                        </div>
+
+                        <!-- RIGHT: NUMBERED SLOTS 1..5 -->
+                        <div class="flex flex-col gap-2 justify-center">
+                            <span class="text-xs font-semibold uppercase tracking-wider dark:text-indigo-400 text-indigo-600">Din ordning (klicka för att ångra)</span>
+                            <div id="g1-order-slots" class="space-y-2">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 pt-1">
+                        <div id="g1-order-feedback" class="text-sm font-medium"></div>
+                        <button id="g1-order-check-btn" onclick="checkG1OrderTask()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-6 py-2 rounded-xl text-sm sm:text-base transition shadow flex items-center gap-2 shrink-0 ml-auto">
+                            <i class="fa-solid fa-check"></i>
+                            <span>Kontrollera ordning</span>
+                        </button>
+                    </div>
+
+                    <!-- MILESTONE CHOICE BANNER (6 / 6): FORTSÄTT TRÄNA LEFT, GÅ TILL RIGHT -->
+                    <div id="g1-milestone-banner" class="hidden dark:bg-emerald-950/90 bg-emerald-100 border-2 border-emerald-500 rounded-xl p-3 text-sm dark:text-emerald-100 text-emerald-900 space-y-2 shadow-lg">
                         <div class="font-bold dark:text-emerald-400 text-emerald-800 text-base flex items-center gap-2">
                             <i class="fa-solid fa-trophy text-amber-500 dark:text-amber-400"></i>
-                            <span>Fas 2 avklarad!</span>
+                            <span>Fas 2 avklarad</span>
                         </div>
-                        <p class="text-xs sm:text-sm font-normal">
-                            Fas 3 är nu upplåst. Vill du gå vidare eller fortsätta träna här?
-                        </p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <button onclick="continueFas2Practice()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-3 py-1.5 rounded-lg text-xs sm:text-sm transition shadow flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-rotate-right"></i>
+                                <span>Fortsätt träna</span>
+                            </button>
                             <button onclick="switchTab(3)" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-3 py-1.5 rounded-lg text-xs sm:text-sm transition shadow flex items-center justify-center gap-1.5">
                                 <span>Gå till 3. Direkt</span>
                                 <i class="fa-solid fa-arrow-right"></i>
                             </button>
-                            <button onclick="continueFas2Practice()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-3 py-1.5 rounded-lg text-xs sm:text-sm transition shadow flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-rotate-right"></i>
-                                <span>Fortsätt träna här</span>
-                            </button>
                         </div>
                     </div>
-
                 </div>
             </div>
         </section>
 
         <!-- ================================================================= -->
-        <!-- FLIK 3: FAS 3 — 3. DIREKT (NO HELPER LINES)                       -->
+        <!-- FLIK 3: FAS 3 — 3. DIREKT                                         -->
         <!-- ================================================================= -->
         <section id="tab-content-3" class="tab-content flex-1 min-h-0 flex flex-col justify-between gap-2 hidden">
             
             <div class="dark:bg-slate-950 bg-white border dark:border-slate-800 border-slate-300 rounded-xl px-3.5 py-1.5 flex justify-between items-center shrink-0 shadow-sm">
                 <div class="flex items-center gap-2">
                     <span id="p-type-badge" class="px-2.5 py-0.5 bg-blue-100 dark:bg-blue-900/80 text-blue-800 dark:text-blue-300 font-medium text-xs sm:text-sm rounded-full border border-blue-300 dark:border-blue-700">
-                        Fas 3 • Direkt
+                        3. Direkt
                     </span>
                     <span id="p-curve-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-300 border border-sky-300 dark:border-sky-700">
                         Rät linje
@@ -556,19 +601,16 @@
                 </div>
 
                 <div class="flex items-center gap-3">
-                    <span class="text-sm dark:text-slate-300 text-slate-700 font-semibold" id="p-score">Klarade: 0 / 6</span>
+                    <span class="text-sm dark:text-slate-300 text-slate-700 font-semibold" id="p-score">0 / 6</span>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-12 gap-3 flex-1 min-h-0 items-stretch overflow-hidden">
                 
-                <!-- LEFT COLUMN: CRISP SVG GRAPH (NO HELPER LINES) -->
+                <!-- LEFT COLUMN: CRISP SVG GRAPH -->
                 <div class="md:col-span-6 dark:bg-slate-950 bg-white rounded-2xl p-2.5 border dark:border-slate-800 border-slate-300 flex flex-col justify-between items-center shadow-sm min-h-0 overflow-hidden">
                     <div id="p-svg-container" class="w-full aspect-square max-h-[330px] max-w-[330px] mx-auto dark:bg-slate-900 bg-white rounded-2xl overflow-hidden border dark:border-slate-800 border-slate-300 shadow-inner flex items-center justify-center my-auto">
                     </div>
-                    <span class="text-xs sm:text-sm dark:text-slate-400 text-slate-600 font-normal text-center shrink-0">
-                        Läs av värdet på grafen och skriv svaret med funktionsnotering.
-                    </span>
                 </div>
 
                 <!-- RIGHT COLUMN: QUESTION PROMPT & INPUT PANEL -->
@@ -576,7 +618,7 @@
                     
                     <div class="space-y-3">
                         <div class="border-b dark:border-slate-800 border-slate-200 pb-2">
-                            <h2 class="text-2xl sm:text-3xl font-bold dark:text-amber-300 text-slate-900" id="p-question-title">
+                            <h2 class="text-2xl sm:text-3xl font-bold dark:text-amber-300 text-slate-900 mono" id="p-question-title">
                                 Bestäm f(2)
                             </h2>
                         </div>
@@ -606,35 +648,49 @@
                     </div>
 
                     <!-- FEEDBACK BANNER -->
-                    <div id="p-next-banner" class="hidden dark:bg-emerald-950/80 bg-emerald-100 border border-emerald-500 rounded-xl p-3 text-sm dark:text-emerald-200 text-emerald-900 space-y-1.5 shrink-0">
+                    <div id="p-next-banner" class="hidden dark:bg-emerald-950/80 bg-emerald-100 border border-emerald-500 rounded-xl p-3 text-sm dark:text-emerald-200 text-emerald-900 flex items-center justify-between gap-2 shrink-0">
                         <div class="font-normal dark:text-emerald-300 text-emerald-900 flex items-center gap-2 text-base" id="p-feedback-msg">
                             <i class="fa-solid fa-circle-check"></i> Rätt svar!
                         </div>
-                        <div id="p-next-row" class="flex justify-between items-center pt-1.5 border-t dark:border-emerald-900 border-emerald-300">
-                            <span class="text-xs sm:text-sm font-normal">Tryck Enter eller klicka:</span>
+                        <div id="p-next-row" class="shrink-0">
                             <button onclick="generateNextPractice()" id="p-next-btn" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-3.5 py-1 rounded-lg text-sm transition shadow flex items-center gap-1.5">
                                 <span>Nästa</span> <i class="fa-solid fa-arrow-right"></i>
                             </button>
                         </div>
                     </div>
 
-                    <!-- MILESTONE CHOICE BANNER (6 / 6) -->
+                    <!-- FOLLOW-UP COMPREHENSION CHECK (FAS 3) -->
+                    <div id="p-followup-box" class="hidden dark:bg-indigo-950/70 bg-indigo-50 border border-indigo-400 dark:border-indigo-700 rounded-xl px-3 py-2 text-xs sm:text-sm flex items-center justify-between gap-2 flex-wrap shrink-0">
+                        <div class="dark:text-slate-100 text-slate-900 font-medium flex items-center gap-1.5 flex-wrap leading-relaxed">
+                            <span id="p-fu-text"></span>
+                            <span class="mono font-semibold">x =</span>
+                            <input type="text" id="p-fu-x" autocomplete="off" inputmode="numeric"
+                                   class="w-11 dark:bg-slate-950 bg-white border dark:border-slate-700 border-slate-300 dark:text-white text-slate-900 font-bold text-sm rounded-md px-1 py-0.5 text-center outline-none focus:border-indigo-500 mono">
+                            <span>är</span>
+                            <span class="mono font-semibold">y =</span>
+                            <input type="text" id="p-fu-y" autocomplete="off" inputmode="numeric"
+                                   class="w-11 dark:bg-slate-950 bg-white border dark:border-slate-700 border-slate-300 dark:text-white text-slate-900 font-bold text-sm rounded-md px-1 py-0.5 text-center outline-none focus:border-indigo-500 mono">
+                            <span>.</span>
+                        </div>
+                        <button type="button" id="p-fu-btn" onclick="checkPracticeFollowUp()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-3 py-1 rounded-lg text-xs transition shadow shrink-0">
+                            OK
+                        </button>
+                    </div>
+
+                    <!-- MILESTONE CHOICE BANNER (6 / 6): FORTSÄTT TRÄNA LEFT, GÅ TILL RIGHT -->
                     <div id="p-handoff-banner" class="hidden dark:bg-amber-950/90 bg-amber-100 border-2 border-amber-500 rounded-xl p-3 text-sm dark:text-amber-100 text-amber-950 space-y-2 shadow-lg shrink-0">
                         <div class="font-bold dark:text-amber-400 text-amber-800 text-lg flex items-center gap-2">
                             <i class="fa-solid fa-trophy text-amber-500 dark:text-amber-400"></i>
-                            <span>Fas 3 avklarad!</span>
+                            <span>Fas 3 avklarad</span>
                         </div>
-                        <p class="text-xs sm:text-sm font-normal">
-                            Fas 4 är nu upplåst. Vill du gå vidare eller fortsätta träna här?
-                        </p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <button onclick="continueFas3Practice()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-3 py-1.5 rounded-lg text-sm transition shadow flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-rotate-right"></i>
+                                <span>Fortsätt träna</span>
+                            </button>
                             <button onclick="switchTab(4)" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-3 py-1.5 rounded-lg text-sm transition shadow flex items-center justify-center gap-1.5">
                                 <span>Gå till 4. Utmaning</span>
                                 <i class="fa-solid fa-arrow-right"></i>
-                            </button>
-                            <button onclick="continueFas3Practice()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-3 py-1.5 rounded-lg text-sm transition shadow flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-rotate-right"></i>
-                                <span>Fortsätt träna här</span>
                             </button>
                         </div>
                     </div>
@@ -643,7 +699,7 @@
                     <div id="p-revert-banner" class="hidden bg-rose-900/90 border border-rose-500 rounded-xl p-3 text-sm text-rose-100 space-y-1.5 shrink-0">
                         <div class="font-medium text-rose-200 flex items-center gap-2">
                             <i class="fa-solid fa-triangle-exclamation text-amber-400"></i>
-                            <span>Behöver du repetera steg-för-steg metoden?</span>
+                            <span>Vill du repetera steg-för-steg?</span>
                         </div>
                         <button onclick="switchTab(2)" class="w-full bg-rose-500 hover:bg-rose-400 text-slate-950 font-semibold px-3 py-1.5 rounded-lg text-sm transition shadow">
                             Gå till 2. Guidad
@@ -662,12 +718,12 @@
             <div class="dark:bg-slate-950 bg-white border dark:border-slate-800 border-slate-300 rounded-xl px-3.5 py-1.5 flex justify-between items-center shrink-0 shadow-sm">
                 <div class="flex items-center gap-2">
                     <span id="f5-level-badge" class="px-2.5 py-0.5 bg-amber-500/20 text-amber-700 dark:text-amber-400 font-medium text-xs sm:text-sm rounded-full border border-amber-500/40">
-                        Fas 4 • Utmaning
+                        4. Utmaning
                     </span>
                 </div>
 
                 <div class="flex items-center gap-3">
-                    <span class="text-sm dark:text-slate-300 text-slate-700 font-semibold" id="f5-score">Klarade: 0 / 6</span>
+                    <span class="text-sm dark:text-slate-300 text-slate-700 font-semibold" id="f5-score">0 / 6</span>
                 </div>
             </div>
 
@@ -676,18 +732,14 @@
                 <!-- LEFT COLUMN: CRISP SVG GRAPH WITH BLUE PILL HELPER LINES -->
                 <div class="md:col-span-6 dark:bg-slate-950 bg-white rounded-2xl p-2.5 border dark:border-slate-800 border-slate-300 flex flex-col justify-between items-center shadow-sm min-h-0 overflow-hidden">
                     <div class="w-full flex justify-between items-center shrink-0 px-1">
-                        <span class="text-xs sm:text-sm font-medium dark:text-slate-300 text-slate-700" id="f5-canvas-title">Hjälplinjer:</span>
+                        <span class="text-xs sm:text-sm font-medium dark:text-slate-300 text-slate-700" id="f5-canvas-title">Hjälplinjer</span>
                         <button onclick="resetF5Helplines()" class="text-xs dark:text-sky-400 text-sky-700 hover:underline font-medium">
-                            Nollställ linjer
+                            Nollställ
                         </button>
                     </div>
 
-                    <div id="f5-svg-container" class="w-full aspect-square max-h-[325px] max-w-[325px] mx-auto my-auto dark:bg-slate-900 bg-white rounded-2xl overflow-hidden border dark:border-slate-800 border-slate-300 shadow-inner flex items-center justify-center">
+                    <div id="f5-svg-container" class="w-full aspect-square max-h-[330px] max-w-[330px] mx-auto my-auto dark:bg-slate-900 bg-white rounded-2xl overflow-hidden border dark:border-slate-800 border-slate-300 shadow-inner flex items-center justify-center">
                     </div>
-
-                    <span class="text-xs dark:text-slate-400 text-slate-600 font-normal text-center shrink-0">
-                        Dra i de blå markörerna för att läsa av graferna.
-                    </span>
                 </div>
 
                 <!-- RIGHT COLUMN: QUESTION & INPUTS -->
@@ -696,11 +748,8 @@
                     <div class="space-y-2.5">
                         <div class="border-b dark:border-slate-800 border-slate-200 pb-1.5">
                             <h2 class="text-xl sm:text-2xl font-bold dark:text-amber-300 text-slate-900 leading-snug break-words" id="f5-title">
-                                För vilket x gäller: <span class="dark:text-amber-400 text-amber-600">f(x) = g(x)?</span>
+                                För vilket x gäller: <span class="dark:text-amber-400 text-amber-600 mono">f(x) = g(x)</span>
                             </h2>
-                            <p class="text-xs sm:text-sm dark:text-slate-400 text-slate-600 font-normal leading-snug mt-0.5" id="f5-prompt-desc">
-                                Ange lösningarna till ekvationen:
-                            </p>
                         </div>
 
                         <!-- 2-STEP WORKFLOW CONTAINER FOR COMPOSITE FUNCTIONS -->
@@ -708,7 +757,7 @@
                             
                             <!-- STEP 1 INNER -->
                             <div id="f5-comp-step1" class="dark:bg-slate-900 bg-slate-100 border-2 border-indigo-500 rounded-xl p-2.5 space-y-1.5">
-                                <span class="text-sm font-medium dark:text-indigo-400 text-indigo-700 block" id="f5-cstep1-label">Steg 1: Bestäm inre värdet f(−1)</span>
+                                <span class="text-sm font-medium dark:text-indigo-400 text-indigo-700 block" id="f5-cstep1-label">Steg 1: Bestäm inre värdet</span>
                                 
                                 <div class="flex items-center gap-2">
                                     <span class="text-lg font-bold dark:text-amber-300 text-slate-900 shrink-0 mono" id="f5-cstep1-prefix">f(−1) =</span>
@@ -722,16 +771,12 @@
 
                             <!-- SPECIALIZED ERROR DISPLAY BETWEEN STEP 1 & STEP 2 -->
                             <div id="f5-step1-error-banner" class="hidden dark:bg-rose-950/90 bg-rose-100 border border-rose-500 rounded-xl p-2.5 text-xs sm:text-sm text-rose-900 dark:text-rose-100 space-y-0.5">
-                                <div class="font-semibold flex items-center gap-1.5">
-                                    <i class="fa-solid fa-triangle-exclamation text-amber-500 dark:text-amber-400"></i>
-                                    <span>Kontrollera funktionsval:</span>
-                                </div>
                                 <p id="f5-step1-error-text" class="leading-snug font-normal"></p>
                             </div>
 
                             <!-- STEP 2 OUTER -->
                             <div id="f5-comp-step2" class="dark:bg-slate-900 bg-slate-100 border dark:border-slate-800 border-slate-300 rounded-xl p-2.5 space-y-1.5 opacity-40 pointer-events-none transition">
-                                <span class="text-sm font-medium dark:text-slate-300 text-slate-700 block" id="f5-cstep2-label">Steg 2: Bestäm yttre funktionsvärdet</span>
+                                <span class="text-sm font-medium dark:text-slate-300 text-slate-700 block" id="f5-cstep2-label">Steg 2: Bestäm yttre värdet</span>
                                 
                                 <div class="flex items-center gap-2">
                                     <span class="text-lg font-bold dark:text-amber-300 text-slate-900 shrink-0 mono" id="f5-cstep2-prefix">g(f(−1)) =</span>
@@ -762,7 +807,7 @@
 
                             <button onclick="toggleF5SecondInput()" id="f5-add-root-btn" class="w-full py-1.5 px-3 bg-indigo-950/80 hover:bg-indigo-900 text-indigo-200 border border-indigo-700/70 rounded-xl font-medium text-sm transition flex items-center justify-center gap-2 shadow-sm">
                                 <i class="fa-solid fa-plus-circle text-indigo-300"></i>
-                                <span>Lägg till en andra lösning</span>
+                                <span>Lägg till lösning</span>
                             </button>
                         </div>
 
@@ -773,32 +818,28 @@
                     </div>
 
                     <!-- FEEDBACK BANNER -->
-                    <div id="f5-feedback-banner" class="hidden dark:bg-slate-900 bg-slate-100 border rounded-xl p-2.5 text-sm space-y-1.5 shrink-0">
+                    <div id="f5-feedback-banner" class="hidden dark:bg-slate-900 bg-slate-100 border rounded-xl p-2.5 text-sm flex items-center justify-between gap-2 shrink-0">
                         <div class="font-normal" id="f5-feedback-msg"></div>
 
-                        <div id="f5-next-row" class="flex justify-between items-center pt-1.5 border-t dark:border-slate-800 border-slate-300">
-                            <span class="text-xs sm:text-sm font-normal dark:text-slate-400 text-slate-600">Tryck Enter eller klicka:</span>
+                        <div id="f5-next-row" class="shrink-0">
                             <button onclick="nextF5Question()" id="f5-next-btn" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-3.5 py-1 rounded-lg text-sm transition shadow flex items-center gap-1.5 opacity-50 cursor-not-allowed" disabled>
                                 <span>Nästa</span> <i class="fa-solid fa-arrow-right"></i>
                             </button>
                         </div>
                     </div>
 
-                    <!-- CELEBRATION BANNER (6 POINTS) -->
+                    <!-- CELEBRATION BANNER (6 POINTS): FORTSÄTT LEFT, KLAR RIGHT -->
                     <div id="f5-celebration-banner" class="hidden dark:bg-emerald-950/90 bg-emerald-100 border-2 border-emerald-500 rounded-xl p-3 text-sm dark:text-emerald-100 text-emerald-900 space-y-2 shadow-xl shrink-0">
                         <div class="font-bold dark:text-emerald-400 text-emerald-800 text-lg flex items-center gap-2">
                             <i class="fa-solid fa-trophy text-amber-500 dark:text-amber-400"></i>
-                            <span>Fas 4 avklarad!</span>
+                            <span>Alla nivåer klara</span>
                         </div>
-                        <p class="text-xs sm:text-sm font-normal">
-                            Vill du fortsätta utmana dig själv med fler uppgifter eller är du klar för idag?
-                        </p>
                         <div class="grid grid-cols-2 gap-2">
                             <button onclick="continueF5Challenge()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-1.5 px-2 rounded-lg text-sm transition shadow">
-                                Fortsätt utmana
+                                Fortsätt
                             </button>
                             <button onclick="finishF5Challenge()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-1.5 px-2 rounded-lg text-sm transition shadow">
-                                Klar för idag
+                                Klar
                             </button>
                         </div>
                     </div>
@@ -813,7 +854,6 @@
     <script>
         const MINUS = "\u2212"; // True mathematical minus sign (−)
 
-        // Format number with true minus sign and NO '+' sign on positive numbers
         function fmtNum(n) {
             return n < 0 ? `${MINUS}${Math.abs(n)}` : `${n}`;
         }
@@ -932,7 +972,7 @@
 
         let expX = 3.0;
 
-        // Tab 1: Fas 1 — Reordered: 2 Type 1 (y-recognition) + 4 Type 3 (rapid x/y) + 4 Type 2 (translation) = 10
+        // Tab 1: Fas 1 — 2 Type 1 + 4 Rapid + 4 Translate = 10
         let f1Current = null;
         let f1Score = 0;
         let f1Target = 10;
@@ -943,28 +983,35 @@
         let f1T2Find = null;
         let f1T2Given = null;
 
-        // Tab 2: Fas 2 — Click-to-connect Graph Tracing
+        // Tab 2: Fas 2 — 5 Graph Tracing tasks + Q6 Procedural Sequencing
         let g1Current = null;
         let g1Score = 0;
         let g1TotalTarget = 6;
-        let g1Step = 1; // 1 = translate question, 2 = click given value on axis, 3 = click point on curve, 4 = click opposite axis, 5 = type notation
+        let g1Step = 1;
         let g1S1Find = null;
         let g1S1Given = null;
         let g1Answered = false;
+        let g1FollowUpDone = false;
         let g1MilestoneShown = false;
         let lastFas2Type = 'givenY';
         let lastFas2Signature = '';
 
-        // Tab 3: Fas 3 — Direkt (NO helper lines)
+        // Fas 2 Q6 Procedural Sequencing state
+        let g1OrderSteps = [];
+        let g1OrderPlaced = [];
+        let g1OrderSolved = false;
+
+        // Tab 3: Fas 3 — Direkt (6 questions)
         let pCurrent = null;
         let pScore = 0;
         let pConsecutiveErrors = 0;
         let pAnswered = false;
+        let pFollowUpDone = false;
         let pMilestoneShown = false;
         let lastFas3Type = 'givenY';
         let lastFas3Signature = '';
 
-        // Tab 4: Fas 4 — Utmaning
+        // Tab 4: Fas 4 — Utmaning (6 questions)
         let f5QIndex = 0;
         let f5Score = 0;
         let f5GuideX = 0;
@@ -1031,6 +1078,7 @@
 
             let gridLines = '';
             let axisLabels = '';
+            const protectedRects = [];
 
             for (let v = minVal; v <= maxVal; v++) {
                 const px = toPxX(v);
@@ -1040,13 +1088,23 @@
                 gridLines += `<line x1="${pad}" y1="${py.toFixed(1)}" x2="${size - pad}" y2="${py.toFixed(1)}" stroke="${isAxis ? pal.gridAxis : pal.gridMajor}" stroke-width="${isAxis ? 1.8 : 1}" />`;
 
                 if (v !== 0 && Math.abs(v) <= maxVal - 1 && (v % tickStep === 0)) {
-                    axisLabels += `<text x="${px.toFixed(1)}" y="${(toPxY(0) + 14).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${pal.gridText}" class="mono">${fmtNum(v)}</text>`;
-                    axisLabels += `<text x="${(toPxX(0) - 7).toFixed(1)}" y="${(py + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="600" fill="${pal.gridText}" class="mono">${fmtNum(v)}</text>`;
+                    const xLblY = toPxY(0) + 14;
+                    const yLblX = toPxX(0) - 7;
+                    axisLabels += `<text x="${px.toFixed(1)}" y="${xLblY.toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${pal.gridText}" class="mono">${fmtNum(v)}</text>`;
+                    axisLabels += `<text x="${yLblX.toFixed(1)}" y="${(py + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="600" fill="${pal.gridText}" class="mono">${fmtNum(v)}</text>`;
+
+                    // Record exact bounding boxes of axis tick numbers so function labels never cover them
+                    protectedRects.push({ x: px - 12, y: xLblY - 10, w: 24, h: 14 });
+                    protectedRects.push({ x: yLblX - 20, y: py - 7, w: 22, h: 14 });
                 }
             }
 
             const ox = toPxX(0);
             const oy = toPxY(0);
+            // Protect x-axis arrow/letter and y-axis arrow/letter
+            protectedRects.push({ x: size - pad - 4, y: oy - 12, w: 24, h: 24 });
+            protectedRects.push({ x: ox - 12, y: pad - 16, w: 28, h: 22 });
+
             const axisExtras = `
                 <polygon points="${size - pad + 5},${oy} ${size - pad - 2},${oy - 3.5} ${size - pad - 2},${oy + 3.5}" fill="${pal.gridAxis}" />
                 <polygon points="${ox},${pad - 5} ${ox - 3.5},${pad + 2} ${ox + 3.5},${pad + 2}" fill="${pal.gridAxis}" />
@@ -1088,19 +1146,139 @@
                 });
             });
 
+            // TIGHT PILL SIZING & ZERO-OVERLAP PLACEMENT (LINEAR AT EXTREME LEFT, NON-LINEAR IN CLEAR SPOTS)
             let labelsSvg = '';
-            curves.forEach(curve => {
+            const placedBoxes = [];
+            const oxPx = toPxX(0);
+            const oyPx = toPxY(0);
+
+            function boxesOverlap(a, b, margin = 4) {
+                return !(a.x + a.w + margin < b.x || b.x + b.w + margin < a.x || a.y + a.h + margin < b.y || b.y + b.h + margin < a.y);
+            }
+
+            // Sort linear curves first so extreme-left placement gets top priority
+            const sortedCurves = curves
+                .map((curve, idx) => ({ curve, idx }))
+                .sort((a, b) => (a.curve.isLinear === b.curve.isLinear ? 0 : a.curve.isLinear ? -1 : 1));
+
+            sortedCurves.forEach(({ curve, idx }) => {
                 if (!curve.label) return;
-                const lx = curve.labelX !== undefined ? curve.labelX : 2.2;
-                const ly = curve.eval(lx);
-                if (!Number.isFinite(ly) || ly < minVal + 0.8 || ly > maxVal - 0.8) return;
-                const px = Math.min(size - pad - 82, Math.max(pad + 4, toPxX(lx) + 4));
-                const py = Math.min(size - pad - 6, Math.max(pad + 18, toPxY(ly) - 6));
-                const boxW = Math.max(48, curve.label.length * 7.2 + 12);
-                labelsSvg += `
-                    <rect x="${px}" y="${py - 14}" width="${boxW}" height="18" rx="5" fill="${pal.gridBg}" stroke="${curve.color || pal.curvePrimary}" stroke-width="1.2" opacity="0.95" />
-                    <text x="${px + 6}" y="${py - 1.5}" font-size="10.5" font-weight="700" fill="${curve.color || pal.curvePrimary}" class="mono">${curve.label}</text>
-                `;
+                // Snug pill sizing with minimal horizontal/vertical whitespace
+                const charW = 6.2;
+                const boxW = Math.ceil(curve.label.length * charW + 6);
+                const boxH = 15;
+
+                // Find exact leftmost visible x on the graph for linear lines
+                let leftVisibleX = minVal;
+                for (let x = minVal; x <= maxVal; x += 0.05) {
+                    const y = curve.eval(x);
+                    if (Number.isFinite(y) && y >= minVal + 0.15 && y <= maxVal - 0.15) {
+                        leftVisibleX = x;
+                        break;
+                    }
+                }
+
+                const candidateXs = [];
+                if (curve.isLinear) {
+                    for (let dx = 0; dx <= span * 0.75; dx += 0.15) {
+                        const x = leftVisibleX + dx;
+                        if (x <= maxVal - 0.3) candidateXs.push(x);
+                    }
+                } else {
+                    if (curve.labelX !== undefined) candidateXs.push(curve.labelX);
+                    for (let x = minVal + 0.35; x <= maxVal - 0.35; x += 0.25) {
+                        candidateXs.push(x);
+                    }
+                }
+
+                let bestBox = null;
+                let bestScore = Infinity;
+
+                for (const cx of candidateXs) {
+                    const cy = curve.eval(cx);
+                    if (!Number.isFinite(cy) || cy < minVal + 0.15 || cy > maxVal - 0.15) continue;
+
+                    const px = toPxX(cx);
+                    const py = toPxY(cy);
+
+                    const eps = 0.05;
+                    const dy = curve.eval(cx + eps) - curve.eval(cx - eps);
+                    const slopePx = -(dy / (2 * eps));
+                    const len = Math.hypot(1, slopePx) || 1;
+                    const nx = -slopePx / len;
+                    const ny = 1 / len;
+                    const dist = 12;
+
+                    const offsets = curve.isLinear
+                        ? [
+                            { dx: 2, dy: -boxH - 5 },
+                            { dx: 2, dy: 5 },
+                            { dx: nx * dist - boxW / 2, dy: ny * dist - boxH / 2 },
+                            { dx: -nx * dist - boxW / 2, dy: -ny * dist - boxH / 2 }
+                        ]
+                        : [
+                            { dx: nx * dist - boxW / 2, dy: ny * dist - boxH / 2 },
+                            { dx: -nx * dist - boxW / 2, dy: -ny * dist - boxH / 2 },
+                            { dx: 5, dy: -boxH - 4 },
+                            { dx: 5, dy: 4 }
+                        ];
+
+                    for (const off of offsets) {
+                        const bx = Math.max(pad + 2, Math.min(size - pad - boxW - 2, px + off.dx));
+                        const by = Math.max(pad + 2, Math.min(size - pad - boxH - 2, py + off.dy));
+
+                        const cand = { x: bx, y: by, w: boxW, h: boxH };
+                        let penalty = 0;
+
+                        // Never touch or cross x-axis or y-axis lines
+                        if (bx < oxPx + 4 && bx + boxW > oxPx - 4) penalty += 4000;
+                        if (by < oyPx + 4 && by + boxH > oyPx - 4) penalty += 4000;
+
+                        // Never overlap any axis tick numbers or axis letters
+                        for (const pRect of protectedRects) {
+                            if (boxesOverlap(cand, pRect, 3)) penalty += 5000;
+                        }
+
+                        // Never overlap any previously placed function label
+                        for (const prev of placedBoxes) {
+                            if (boxesOverlap(cand, prev, 6)) penalty += 9000;
+                        }
+
+                        // Never touch or overlap any curve polyline
+                        for (let s = 0; s <= 140; s++) {
+                            const sx = minVal + (span * s) / 140;
+                            curves.forEach(c2 => {
+                                const sy = c2.eval(sx);
+                                if (!Number.isFinite(sy)) return;
+                                const spx = toPxX(sx);
+                                const spy = toPxY(sy);
+                                if (spx >= bx - 3 && spx <= bx + boxW + 3 && spy >= by - 3 && spy <= by + boxH + 3) {
+                                    penalty += 1500;
+                                }
+                            });
+                        }
+
+                        // For linear lines, strongly anchor at the extreme left end
+                        if (curve.isLinear) {
+                            penalty += Math.abs(cx - leftVisibleX) * 45;
+                        }
+
+                        if (penalty < bestScore) {
+                            bestScore = penalty;
+                            bestBox = cand;
+                        }
+                    }
+                    if (bestBox && bestScore < 15) break;
+                }
+
+                if (bestBox) {
+                    placedBoxes.push(bestBox);
+                    const strokeCol = curve.color || (idx === 0 ? pal.curvePrimary : pal.curveSecondary);
+                    labelsSvg += `
+                        <rect x="${bestBox.x.toFixed(1)}" y="${bestBox.y.toFixed(1)}" width="${bestBox.w}" height="${bestBox.h}" rx="3.5" fill="${pal.gridBg}" stroke="${strokeCol}" stroke-width="1.2" opacity="0.97" />
+                        <text x="${(bestBox.x + bestBox.w / 2).toFixed(1)}" y="${(bestBox.y + 11).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${strokeCol}" class="mono">${curve.label}</text>
+                    `;
+                }
             });
 
             // Blue Pill Draggable Helper Lines (for Fas 4 Utmaning)
@@ -1245,7 +1423,7 @@
                 e.preventDefault();
                 if (activeTab === 1) {
                     f1Score++;
-                    document.getElementById('f1-score').innerText = `Framsteg: ${f1Score} / ${f1Target}`;
+                    document.getElementById('f1-score').innerText = `${f1Score} / ${f1Target}`;
                     if (f1Score >= f1Target && !f1MilestoneShown) {
                         unlockPhase2();
                         showFas1Milestone();
@@ -1254,7 +1432,7 @@
                     }
                 } else if (activeTab === 2) {
                     g1Score++;
-                    document.getElementById('g1-score').innerText = `Framsteg: ${g1Score} / ${g1TotalTarget}`;
+                    document.getElementById('g1-score').innerText = `${g1Score} / ${g1TotalTarget}`;
                     if (g1Score >= g1TotalTarget && !g1MilestoneShown) {
                         unlockPhase3();
                         showFas2Milestone();
@@ -1263,7 +1441,7 @@
                     }
                 } else if (activeTab === 3) {
                     pScore++;
-                    document.getElementById('p-score').innerText = `Klarade: ${pScore} / 6`;
+                    document.getElementById('p-score').innerText = `${pScore} / 6`;
                     if (pScore >= 6 && !pMilestoneShown) {
                         unlockPhase4();
                         showFas3Milestone();
@@ -1272,7 +1450,7 @@
                     }
                 } else if (activeTab === 4) {
                     f5Score++;
-                    document.getElementById('f5-score').innerText = `Klarade: ${f5Score} / 6`;
+                    document.getElementById('f5-score').innerText = `${f5Score} / 6`;
                     if (f5Score >= 6 && !f5MilestoneShown) {
                         showFas4Milestone();
                     } else {
@@ -1296,14 +1474,14 @@
                 const milestoneVisible = !document.getElementById('f1-milestone-banner').classList.contains('hidden');
                 if (milestoneVisible) return;
 
-                if (f1Current && f1Current.subType === 'type3') {
+                if (f1Current && f1Current.subType === 'rapid') {
                     if (!f1Answered && (e.key === 'x' || e.key === 'X')) {
                         e.preventDefault();
-                        answerFas1Type3('givenX');
+                        answerFas1Rapid('givenX');
                         return;
                     } else if (!f1Answered && (e.key === 'y' || e.key === 'Y')) {
                         e.preventDefault();
-                        answerFas1Type3('givenY');
+                        answerFas1Rapid('givenY');
                         return;
                     }
                 }
@@ -1316,7 +1494,7 @@
             }
 
             // Fas 2 Enter-to-next
-            if (activeTab === 2 && g1Answered && e.key === 'Enter') {
+            if (activeTab === 2 && g1Answered && g1FollowUpDone && e.key === 'Enter') {
                 const milestoneVisible = !document.getElementById('g1-milestone-banner').classList.contains('hidden');
                 if (!milestoneVisible) {
                     e.preventDefault();
@@ -1326,7 +1504,7 @@
             }
 
             // Fas 3 Enter-to-next
-            if (activeTab === 3 && pAnswered && e.key === 'Enter') {
+            if (activeTab === 3 && pAnswered && pFollowUpDone && e.key === 'Enter') {
                 const milestoneVisible = !document.getElementById('p-handoff-banner').classList.contains('hidden');
                 if (!milestoneVisible) {
                     e.preventDefault();
@@ -1346,31 +1524,37 @@
             }
         });
 
+        function updatePillStyles() {
+            const lockedMap = { 2: !isPhase2Unlocked, 3: !isPhase3Unlocked, 4: !isPhase4Unlocked };
+            for (let num = 0; num <= 4; num++) {
+                const btn = document.getElementById(`tab-btn-${num}`);
+                if (!btn) continue;
+                if (num === activeTab) {
+                    btn.className = "tab-btn px-3 py-1 rounded-full text-xs sm:text-sm font-semibold transition bg-indigo-600 text-white shadow-sm ring-2 ring-indigo-400/50 shrink-0 cursor-pointer";
+                } else if (lockedMap[num]) {
+                    btn.className = "tab-btn px-3 py-1 rounded-full text-xs sm:text-sm font-medium transition bg-slate-900/50 text-slate-500 border border-slate-800/70 opacity-50 cursor-not-allowed shrink-0";
+                } else {
+                    btn.className = "tab-btn px-3 py-1 rounded-full text-xs sm:text-sm font-medium transition bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-800 shrink-0 cursor-pointer";
+                }
+            }
+        }
+
         function unlockPhase2() {
             isPhase2Unlocked = true;
-            const btn2 = document.getElementById('tab-btn-2');
-            btn2.disabled = false;
-            if (activeTab !== 2) {
-                btn2.className = "tab-btn px-3 py-1 rounded-full text-xs sm:text-sm font-medium transition text-slate-300 hover:text-white hover:bg-slate-800 shrink-0 cursor-pointer";
-            }
+            document.getElementById('tab-btn-2').disabled = false;
+            updatePillStyles();
         }
 
         function unlockPhase3() {
             isPhase3Unlocked = true;
-            const btn3 = document.getElementById('tab-btn-3');
-            btn3.disabled = false;
-            if (activeTab !== 3) {
-                btn3.className = "tab-btn px-3 py-1 rounded-full text-xs sm:text-sm font-medium transition text-slate-300 hover:text-white hover:bg-slate-800 shrink-0 cursor-pointer";
-            }
+            document.getElementById('tab-btn-3').disabled = false;
+            updatePillStyles();
         }
 
         function unlockPhase4() {
             isPhase4Unlocked = true;
-            const btn4 = document.getElementById('tab-btn-4');
-            btn4.disabled = false;
-            if (activeTab !== 4) {
-                btn4.className = "tab-btn px-3 py-1 rounded-full text-xs sm:text-sm font-medium transition text-slate-300 hover:text-white hover:bg-slate-800 shrink-0 cursor-pointer";
-            }
+            document.getElementById('tab-btn-4').disabled = false;
+            updatePillStyles();
         }
 
         /* ---------------- DARK / LIGHT MODE ---------------- */
@@ -1408,19 +1592,7 @@
             if (tabIdx === 4 && !isPhase4Unlocked) return;
 
             activeTab = tabIdx;
-            const lockedMap = { 2: !isPhase2Unlocked, 3: !isPhase3Unlocked, 4: !isPhase4Unlocked };
-
-            for (let num = 0; num <= 4; num++) {
-                const btn = document.getElementById(`tab-btn-${num}`);
-                if (!btn) continue;
-                if (num === tabIdx) {
-                    btn.className = "tab-btn px-3 py-1 rounded-full text-xs sm:text-sm font-semibold transition bg-indigo-600 text-white shadow-md ring-2 ring-indigo-400/50 shrink-0";
-                } else if (lockedMap[num]) {
-                    btn.className = "tab-btn px-3 py-1 rounded-full text-xs sm:text-sm font-medium transition text-slate-500 cursor-not-allowed opacity-50 shrink-0";
-                } else {
-                    btn.className = "tab-btn px-3 py-1 rounded-full text-xs sm:text-sm font-medium transition text-slate-300 hover:text-white hover:bg-slate-800 shrink-0 cursor-pointer";
-                }
-            }
+            updatePillStyles();
 
             document.querySelectorAll('.tab-content').forEach((content, idx) => {
                 if (idx === tabIdx) content.classList.remove('hidden');
@@ -1444,7 +1616,7 @@
             });
 
             const fn = machineDefs[currentMachineFunc];
-            document.getElementById('table-calc-header').innerText = `Beräkning: ${fn.expr}`;
+            document.getElementById('table-calc-header').innerText = fn.expr;
             document.getElementById('table-out-header').innerText = `${currentMachineFunc}(x)`;
 
             drawExplorer();
@@ -1562,12 +1734,11 @@
             window.addEventListener('pointerup', up);
         }
 
-        /* ---------------- SHARED CURVE GENERATOR (FIRST QUADRANT START, x !== y) ---------------- */
-        function isPointAllowedForStage(px, py, allowEqualAndZero, requireFirstQuadrant) {
+        /* ---------------- SHARED CURVE GENERATOR ---------------- */
+        function isPointAllowedForStage(px, py, allowEqualAndZero, firstQuadrantOnly) {
             if (Math.abs(px) > 6 || Math.abs(py) > 6) return false;
-            // Never allow x and y values to be the same
             if (px === py) return false;
-            if (requireFirstQuadrant) {
+            if (firstQuadrantOnly) {
                 if (px <= 0 || py <= 0) return false;
             } else if (!allowEqualAndZero) {
                 if (px === 0 || py === 0) return false;
@@ -1575,25 +1746,21 @@
             return true;
         }
 
-        function createFunctionTask(stageIndex, type, fnName, requireFirstQuadrant = false) {
-            const allowEqualAndZero = !requireFirstQuadrant && stageIndex >= 4;
+        function createFunctionTask(stageIndex, type, fnName, firstQuadrantOnly = false) {
+            const allowEqualAndZero = stageIndex >= 4 && !firstQuadrantOnly;
             const families = ['linear', 'quadratic', 'cubic', 'linear', 'quadratic', 'cubic'];
             const primaryFamily = families[stageIndex % families.length];
             const order = [primaryFamily, 'linear', 'quadratic', 'cubic'];
 
             for (const family of order) {
                 if (family === 'linear') {
-                    for (let attempt = 0; attempt < 160; attempt++) {
+                    for (let attempt = 0; attempt < 150; attempt++) {
                         const k = (Math.random() < 0.5 ? 1 : -1) * (Math.floor(Math.random() * 2) + 1);
-                        const m = requireFirstQuadrant
-                            ? (Math.floor(Math.random() * 6) + 1)
-                            : (Math.floor(Math.random() * 7) - 3);
-                        const px = requireFirstQuadrant
-                            ? (Math.floor(Math.random() * 5) + 1)
-                            : (Math.floor(Math.random() * 9) - 4);
+                        const m = firstQuadrantOnly ? (Math.floor(Math.random() * 5) + 1) : (Math.floor(Math.random() * 7) - 3);
+                        const px = firstQuadrantOnly ? (Math.floor(Math.random() * 5) + 1) : (Math.floor(Math.random() * 9) - 4);
                         const py = k * px + m;
 
-                        if (!isPointAllowedForStage(px, py, allowEqualAndZero, requireFirstQuadrant)) continue;
+                        if (!isPointAllowedForStage(px, py, allowEqualAndZero, firstQuadrantOnly)) continue;
 
                         if (type === 'givenX') {
                             return {
@@ -1625,20 +1792,18 @@
                     }
                 } else if (family === 'quadratic') {
                     for (let attempt = 0; attempt < 180; attempt++) {
-                        const a = Math.random() < 0.5 ? 1 : -1;
-                        const hShift = requireFirstQuadrant
-                            ? (Math.floor(Math.random() * 4) + 1)
-                            : (Math.floor(Math.random() * 5) - 2);
-                        const kShift = requireFirstQuadrant
-                            ? (a > 0 ? (Math.floor(Math.random() * 3) + 1) : (Math.floor(Math.random() * 3) + 4))
+                        const a = firstQuadrantOnly ? 1 : (Math.random() < 0.5 ? 1 : -1);
+                        const hShift = firstQuadrantOnly ? (Math.floor(Math.random() * 3) + 1) : (Math.floor(Math.random() * 5) - 2);
+                        const kShift = firstQuadrantOnly
+                            ? (Math.floor(Math.random() * 3) + 1)
                             : (a > 0 ? (Math.floor(Math.random() * 3) - 4) : (Math.floor(Math.random() * 3) + 2));
                         const evalFn = (x) => a * Math.pow(x - hShift, 2) + kShift;
 
                         if (type === 'givenX') {
-                            const xs = requireFirstQuadrant ? [1, 2, 3, 4, 5] : [-4, -3, -2, -1, 0, 1, 2, 3, 4];
+                            const xs = firstQuadrantOnly ? [1, 2, 3, 4, 5] : [-4, -3, -2, -1, 0, 1, 2, 3, 4];
                             const candidateXs = xs.filter(x => {
                                 const y = evalFn(x);
-                                return Number.isInteger(y) && isPointAllowedForStage(x, y, allowEqualAndZero, requireFirstQuadrant);
+                                return Number.isInteger(y) && isPointAllowedForStage(x, y, allowEqualAndZero, firstQuadrantOnly);
                             });
                             if (candidateXs.length === 0) continue;
                             const val = candidateXs[Math.floor(Math.random() * candidateXs.length)];
@@ -1656,7 +1821,7 @@
                                 fullAns: `${fnName}(${fmtNum(val)}) = ${fmtNum(numericAns)}`
                             };
                         } else {
-                            if (!isPointAllowedForStage(hShift, kShift, allowEqualAndZero, requireFirstQuadrant)) continue;
+                            if (!isPointAllowedForStage(hShift, kShift, allowEqualAndZero, firstQuadrantOnly)) continue;
                             return {
                                 isNonLinear: true,
                                 curveLabel: 'Andragradskurva',
@@ -1673,19 +1838,16 @@
                     }
                 } else if (family === 'cubic') {
                     for (let attempt = 0; attempt < 180; attempt++) {
-                        const a = Math.random() < 0.5 ? 1 : -1;
-                        const h = requireFirstQuadrant
-                            ? (Math.floor(Math.random() * 3) + 2)
-                            : (Math.floor(Math.random() * 5) - 2);
-                        const k = requireFirstQuadrant
-                            ? (Math.floor(Math.random() * 4) + 2)
-                            : (Math.floor(Math.random() * 7) - 3);
+                        const a = firstQuadrantOnly ? 1 : (Math.random() < 0.5 ? 1 : -1);
+                        const h = firstQuadrantOnly ? (Math.floor(Math.random() * 3) + 1) : (Math.floor(Math.random() * 5) - 2);
+                        const k = firstQuadrantOnly ? (Math.floor(Math.random() * 4) + 1) : (Math.floor(Math.random() * 7) - 3);
                         const evalFn = (x) => a * Math.pow(x - h, 3) + k;
 
                         const validPairs = [];
-                        for (let x = -4; x <= 5; x++) {
+                        const xs = firstQuadrantOnly ? [1, 2, 3, 4, 5] : [-4, -3, -2, -1, 0, 1, 2, 3, 4];
+                        for (const x of xs) {
                             const y = evalFn(x);
-                            if (Number.isInteger(y) && isPointAllowedForStage(x, y, allowEqualAndZero, requireFirstQuadrant)) {
+                            if (Number.isInteger(y) && isPointAllowedForStage(x, y, allowEqualAndZero, firstQuadrantOnly)) {
                                 validPairs.push({ x, y });
                             }
                         }
@@ -1723,37 +1885,21 @@
                 }
             }
 
-            // Guaranteed fallback in Quadrant 1 with x !== y
-            if (type === 'givenX') {
-                return {
-                    isNonLinear: false,
-                    curveLabel: 'Rät linje',
-                    funcName: fnName,
-                    type: 'givenX',
-                    expr: `Bestäm ${fnName}(2)`,
-                    eval: (x) => 2 * x + 1,
-                    val: 2,
-                    targetAxis: 'x',
-                    numericAns: 5,
-                    fullAns: `${fnName}(2) = 5`
-                };
-            } else {
-                return {
-                    isNonLinear: false,
-                    curveLabel: 'Rät linje',
-                    funcName: fnName,
-                    type: 'givenY',
-                    expr: `Lös ekvationen ${fnName}(x) = 5`,
-                    eval: (x) => 2 * x + 1,
-                    val: 5,
-                    targetAxis: 'y',
-                    numericAns: 2,
-                    fullAns: `x = 2`
-                };
-            }
+            return {
+                isNonLinear: false,
+                curveLabel: 'Rät linje',
+                funcName: fnName,
+                type: 'givenX',
+                expr: `Bestäm ${fnName}(2)`,
+                eval: (x) => 2 * x + 1,
+                val: 2,
+                targetAxis: 'x',
+                numericAns: 5,
+                fullAns: `${fnName}(2) = 5`
+            };
         }
 
-        /* ---------------- TAB 1: FAS 1 — 2 TYPE 1 + 4 RAPID-FIRE (TYPE 3) + 4 TRANSLATION (TYPE 2) ---------------- */
+        /* ---------------- TAB 1: FAS 1 — 2 TYPE 1 + 4 RAPID + 4 TRANSLATE ---------------- */
         const ma1aFunctionNotations = [
             { label: 'f(x)' },
             { label: 'K(x)' },
@@ -1788,10 +1934,6 @@
         }
 
         function generateFas1Problem() {
-            // Reordered 10-question sequence:
-            // Index 0, 1 (Tasks 1–2): Type 1 (8-tile multi-select: ways to write y)
-            // Index 2, 3, 4, 5 (Tasks 3–6): Type 3 (Rapid-fire: Which value is given, x or y?)
-            // Index 6, 7, 8, 9 (Tasks 7–10): Type 2 (Translate f(5) or K(x) = 8 into x and y)
             const qPos = f1Score % 10;
 
             if (qPos < 2) {
@@ -1809,7 +1951,6 @@
                     tiles
                 };
             } else if (qPos < 6) {
-                // 4 rapid-fire questions (Tasks 3–6): alternate givenX and givenY
                 const type = (qPos % 2 === 0) ? 'givenX' : 'givenY';
                 const fnNames = ['f', 'g', 'h', 'K', 'V', 'T'];
                 let sig, fnName, num, promptStr;
@@ -1818,7 +1959,7 @@
                     attempts++;
                     fnName = fnNames[Math.floor(Math.random() * fnNames.length)];
                     num = Math.floor(Math.random() * 17) - 8;
-                    sig = `t3:${fnName}:${type}:${num}`;
+                    sig = `rapid:${fnName}:${type}:${num}`;
                 } while (sig === f1LastSignature && attempts < 30);
                 f1LastSignature = sig;
 
@@ -1830,12 +1971,11 @@
                 }
 
                 return {
-                    subType: 'type3',
+                    subType: 'rapid',
                     type,
                     promptStr
                 };
             } else {
-                // 4 translation questions (Tasks 7–10): alternate givenX and givenY
                 const type = (qPos % 2 === 0) ? 'givenX' : 'givenY';
                 const fnNames = ['f', 'K', 'V', 'T', 'P', 'g'];
                 let sig, fnName, num, promptStr;
@@ -1844,7 +1984,7 @@
                     attempts++;
                     fnName = fnNames[Math.floor(Math.random() * fnNames.length)];
                     num = Math.floor(Math.random() * 14) + 2;
-                    sig = `t2:${fnName}:${type}:${num}`;
+                    sig = `trans:${fnName}:${type}:${num}`;
                 } while (sig === f1LastSignature && attempts < 30);
                 f1LastSignature = sig;
 
@@ -1855,7 +1995,7 @@
                 }
 
                 return {
-                    subType: 'type2',
+                    subType: 'translate',
                     type,
                     fnName,
                     num,
@@ -1873,14 +2013,14 @@
             document.getElementById('f1-milestone-banner').classList.add('hidden');
 
             const t1Box = document.getElementById('f1-type1-box');
-            const t2Box = document.getElementById('f1-type2-box');
-            const t3Box = document.getElementById('f1-type3-box');
+            const rapidBox = document.getElementById('f1-type2-rapid-box');
+            const transBox = document.getElementById('f1-type3-translate-box');
             const badge = document.getElementById('f1-substage-badge');
             const hTitle = document.getElementById('f1-header-title');
 
             t1Box.classList.add('hidden');
-            t2Box.classList.add('hidden');
-            t3Box.classList.add('hidden');
+            rapidBox.classList.add('hidden');
+            transBox.classList.add('hidden');
 
             if (f1Current.subType === 'type1') {
                 badge.innerText = 'Del 1 av 3';
@@ -1893,10 +2033,10 @@
                 checkBtn.classList.remove('hidden');
 
                 renderFas1Type1Grid();
-            } else if (f1Current.subType === 'type3') {
+            } else if (f1Current.subType === 'rapid') {
                 badge.innerText = 'Del 2 av 3';
-                hTitle.innerText = 'Vilket värde är givet?';
-                t3Box.classList.remove('hidden');
+                hTitle.innerText = 'Vilket värde har du?';
+                rapidBox.classList.remove('hidden');
 
                 document.getElementById('f1-prompt-title').innerText = f1Current.promptStr;
                 const btnX = document.getElementById('f1-btn-x');
@@ -1908,8 +2048,8 @@
                 btnY.disabled = false;
             } else {
                 badge.innerText = 'Del 3 av 3';
-                hTitle.innerText = 'Tolka funktionsnoteringen';
-                t2Box.classList.remove('hidden');
+                hTitle.innerText = 'Översätt uttrycket';
+                transBox.classList.remove('hidden');
 
                 f1T2Find = null;
                 f1T2Given = null;
@@ -1965,7 +2105,7 @@
             if (allCorrect) {
                 f1Answered = true;
                 f1Score++;
-                document.getElementById('f1-score').innerText = `Framsteg: ${f1Score} / ${f1Target}`;
+                document.getElementById('f1-score').innerText = `${f1Score} / ${f1Target}`;
                 document.getElementById('f1-t1-check-btn').classList.add('hidden');
 
                 f1Current.tiles.forEach((tile, idx) => {
@@ -1980,7 +2120,7 @@
                 });
 
                 fbBox.className = "w-full rounded-xl px-4 py-2.5 text-sm sm:text-base font-medium flex items-center justify-between gap-2 dark:bg-emerald-950/90 bg-emerald-100 border border-emerald-500 dark:text-emerald-200 text-emerald-900";
-                fbText.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i> Rätt!`;
+                fbText.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i> Helt rätt!`;
 
                 if (f1Score >= f1Target && !f1MilestoneShown) {
                     unlockPhase2();
@@ -1999,84 +2139,17 @@
 
                 fbBox.className = "w-full rounded-xl px-4 py-2.5 text-sm sm:text-base font-medium flex items-center justify-between gap-2 dark:bg-rose-950/90 bg-rose-100 border border-rose-500 dark:text-rose-200 text-rose-900";
                 if (falsePositives > 0) {
-                    fbText.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-500 mr-1.5"></i> Rödmarkerade uttryck betyder inte y.`;
+                    fbText.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-500 mr-1.5"></i> Rödmarkerade val är inte y. Avmarkera dem.`;
                 } else {
-                    fbText.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-500 mr-1.5"></i> Det finns 4 uttryck som betyder y — du saknar ${missed}.`;
+                    fbText.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-500 mr-1.5"></i> Det finns totalt 4 uttryck som betyder y — du saknar ${missed}.`;
                 }
                 nextBtn.classList.add('hidden');
             }
         }
 
-        /* --- Fas 1 Type 2: Translation sentence builder --- */
-        function resetFas1T2Buttons() {
-            const base = "px-4 py-1 text-xl font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white hover:bg-indigo-600 hover:text-white transition mono";
-            document.getElementById('f1-t2-find-x').className = base;
-            document.getElementById('f1-t2-find-y').className = base + " border-l dark:border-slate-700 border-slate-300";
-            document.getElementById('f1-t2-given-x').className = base;
-            document.getElementById('f1-t2-given-y').className = base + " border-l dark:border-slate-700 border-slate-300";
-        }
-
-        function selectFas1T2Slot(slot, letter) {
-            if (!f1Current || f1Current.subType !== 'type2' || f1Answered) return;
-
-            if (slot === 'find') f1T2Find = letter;
-            else f1T2Given = letter;
-
-            const activeCls = "px-4 py-1 text-xl font-bold bg-indigo-600 text-white transition mono";
-            const inactiveLeft = "px-4 py-1 text-xl font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white hover:bg-indigo-600 hover:text-white transition mono";
-            const inactiveRight = inactiveLeft + " border-l dark:border-slate-700 border-slate-300";
-
-            document.getElementById('f1-t2-find-x').className = (f1T2Find === 'x') ? activeCls : inactiveLeft;
-            document.getElementById('f1-t2-find-y').className = (f1T2Find === 'y') ? activeCls + " border-l dark:border-slate-700 border-slate-300" : inactiveRight;
-
-            document.getElementById('f1-t2-given-x').className = (f1T2Given === 'x') ? activeCls : inactiveLeft;
-            document.getElementById('f1-t2-given-y').className = (f1T2Given === 'y') ? activeCls + " border-l dark:border-slate-700 border-slate-300" : inactiveRight;
-
-            if (f1T2Find && f1T2Given) {
-                const expectedFind = (f1Current.type === 'givenX') ? 'y' : 'x';
-                const expectedGiven = (f1Current.type === 'givenX') ? 'x' : 'y';
-
-                const fbBox = document.getElementById('f1-feedback-box');
-                const fbText = document.getElementById('f1-feedback-text');
-                const nextBtn = document.getElementById('f1-next-btn');
-                fbBox.classList.remove('hidden');
-
-                if (f1T2Find === expectedFind && f1T2Given === expectedGiven) {
-                    f1Answered = true;
-                    f1Score++;
-                    document.getElementById('f1-score').innerText = `Framsteg: ${f1Score} / ${f1Target}`;
-
-                    const winCls = "px-4 py-1 text-xl font-bold bg-emerald-500 text-slate-950 transition mono";
-                    const mutedLeft = "px-4 py-1 text-xl font-bold dark:bg-slate-950 bg-white text-slate-400 dark:text-slate-600 opacity-50 transition mono";
-                    const mutedRight = mutedLeft + " border-l dark:border-slate-700 border-slate-300";
-
-                    document.getElementById('f1-t2-find-x').className = (expectedFind === 'x') ? winCls : mutedLeft;
-                    document.getElementById('f1-t2-find-y').className = (expectedFind === 'y') ? winCls + " border-l dark:border-slate-700 border-slate-300" : mutedRight;
-                    document.getElementById('f1-t2-given-x').className = (expectedGiven === 'x') ? winCls : mutedLeft;
-                    document.getElementById('f1-t2-given-y').className = (expectedGiven === 'y') ? winCls + " border-l dark:border-slate-700 border-slate-300" : mutedRight;
-
-                    fbBox.className = "w-full rounded-xl px-4 py-2.5 text-sm sm:text-base font-medium flex items-center justify-between gap-2 dark:bg-emerald-950/90 bg-emerald-100 border border-emerald-500 dark:text-emerald-200 text-emerald-900";
-                    fbText.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i> Rätt!`;
-
-                    if (f1Score >= f1Target && !f1MilestoneShown) {
-                        unlockPhase2();
-                        showFas1Milestone();
-                    } else {
-                        nextBtn.classList.remove('hidden');
-                    }
-                } else {
-                    fbBox.className = "w-full rounded-xl px-4 py-2.5 text-sm sm:text-base font-medium flex items-center justify-between gap-2 dark:bg-rose-950/90 bg-rose-100 border border-rose-500 dark:text-rose-200 text-rose-900";
-                    fbText.innerHTML = f1Current.type === 'givenX'
-                        ? `<i class="fa-solid fa-circle-xmark text-rose-500 mr-1.5"></i> Talet ${f1Current.num} står i parentesen — då är x = ${f1Current.num} givet och vi söker y.`
-                        : `<i class="fa-solid fa-circle-xmark text-rose-500 mr-1.5"></i> Hela ${f1Current.fnName}(x) motsvarar y — då är y = ${f1Current.num} givet och vi söker x.`;
-                    nextBtn.classList.add('hidden');
-                }
-            }
-        }
-
-        /* --- Fas 1 Type 3: Rapid-fire given x or y --- */
-        function answerFas1Type3(selectedType) {
-            if (!f1Current || f1Current.subType !== 'type3' || f1Answered) return;
+        /* --- Fas 1 Type 2 (Tasks 3–6): Rapid-fire given x or y --- */
+        function answerFas1Rapid(selectedType) {
+            if (!f1Current || f1Current.subType !== 'rapid' || f1Answered) return;
 
             const fbBox = document.getElementById('f1-feedback-box');
             const fbText = document.getElementById('f1-feedback-text');
@@ -2089,7 +2162,7 @@
             if (selectedType === f1Current.type) {
                 f1Answered = true;
                 f1Score++;
-                document.getElementById('f1-score').innerText = `Framsteg: ${f1Score} / ${f1Target}`;
+                document.getElementById('f1-score').innerText = `${f1Score} / ${f1Target}`;
 
                 const chosenBtn = selectedType === 'givenX' ? btnX : btnY;
                 chosenBtn.className = "py-3 px-6 rounded-xl border-2 border-emerald-500 bg-emerald-500 text-slate-950 text-3xl font-bold transition shadow-sm mono";
@@ -2114,6 +2187,71 @@
             }
         }
 
+        /* --- Fas 1 Type 3 (Tasks 7–10): Translation sentence builder --- */
+        function resetFas1T2Buttons() {
+            const base = "px-4 py-1 text-xl font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white hover:bg-indigo-600 hover:text-white transition mono";
+            document.getElementById('f1-t2-given-x').className = base;
+            document.getElementById('f1-t2-given-y').className = base + " border-l dark:border-slate-700 border-slate-300";
+            document.getElementById('f1-t2-find-x').className = base;
+            document.getElementById('f1-t2-find-y').className = base + " border-l dark:border-slate-700 border-slate-300";
+        }
+
+        function selectFas1T2Slot(slot, letter) {
+            if (!f1Current || f1Current.subType !== 'translate' || f1Answered) return;
+
+            if (slot === 'find') f1T2Find = letter;
+            else f1T2Given = letter;
+
+            const activeCls = "px-4 py-1 text-xl font-bold bg-indigo-600 text-white transition mono";
+            const inactiveLeft = "px-4 py-1 text-xl font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white hover:bg-indigo-600 hover:text-white transition mono";
+            const inactiveRight = inactiveLeft + " border-l dark:border-slate-700 border-slate-300";
+
+            document.getElementById('f1-t2-given-x').className = (f1T2Given === 'x') ? activeCls : inactiveLeft;
+            document.getElementById('f1-t2-given-y').className = (f1T2Given === 'y') ? activeCls + " border-l dark:border-slate-700 border-slate-300" : inactiveRight;
+
+            document.getElementById('f1-t2-find-x').className = (f1T2Find === 'x') ? activeCls : inactiveLeft;
+            document.getElementById('f1-t2-find-y').className = (f1T2Find === 'y') ? activeCls + " border-l dark:border-slate-700 border-slate-300" : inactiveRight;
+
+            if (f1T2Find && f1T2Given) {
+                const expectedGiven = (f1Current.type === 'givenX') ? 'x' : 'y';
+                const expectedFind = (f1Current.type === 'givenX') ? 'y' : 'x';
+
+                const fbBox = document.getElementById('f1-feedback-box');
+                const fbText = document.getElementById('f1-feedback-text');
+                const nextBtn = document.getElementById('f1-next-btn');
+                fbBox.classList.remove('hidden');
+
+                if (f1T2Find === expectedFind && f1T2Given === expectedGiven) {
+                    f1Answered = true;
+                    f1Score++;
+                    document.getElementById('f1-score').innerText = `${f1Score} / ${f1Target}`;
+
+                    const winCls = "px-4 py-1 text-xl font-bold bg-emerald-500 text-slate-950 transition mono";
+                    const mutedLeft = "px-4 py-1 text-xl font-bold dark:bg-slate-950 bg-white text-slate-400 dark:text-slate-600 opacity-50 transition mono";
+                    const mutedRight = mutedLeft + " border-l dark:border-slate-700 border-slate-300";
+
+                    document.getElementById('f1-t2-given-x').className = (expectedGiven === 'x') ? winCls : mutedLeft;
+                    document.getElementById('f1-t2-given-y').className = (expectedGiven === 'y') ? winCls + " border-l dark:border-slate-700 border-slate-300" : mutedRight;
+                    document.getElementById('f1-t2-find-x').className = (expectedFind === 'x') ? winCls : mutedLeft;
+                    document.getElementById('f1-t2-find-y').className = (expectedFind === 'y') ? winCls + " border-l dark:border-slate-700 border-slate-300" : mutedRight;
+
+                    fbBox.className = "w-full rounded-xl px-4 py-2.5 text-sm sm:text-base font-medium flex items-center justify-between gap-2 dark:bg-emerald-950/90 bg-emerald-100 border border-emerald-500 dark:text-emerald-200 text-emerald-900";
+                    fbText.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i> Rätt!`;
+
+                    if (f1Score >= f1Target && !f1MilestoneShown) {
+                        unlockPhase2();
+                        showFas1Milestone();
+                    } else {
+                        nextBtn.classList.remove('hidden');
+                    }
+                } else {
+                    fbBox.className = "w-full rounded-xl px-4 py-2.5 text-sm sm:text-base font-medium flex items-center justify-between gap-2 dark:bg-rose-950/90 bg-rose-100 border border-rose-500 dark:text-rose-200 text-rose-900";
+                    fbText.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-500 mr-1.5"></i> Försök igen.`;
+                    nextBtn.classList.add('hidden');
+                }
+            }
+        }
+
         function showFas1Milestone() {
             f1MilestoneShown = true;
             document.getElementById('f1-next-btn').classList.add('hidden');
@@ -2125,21 +2263,36 @@
             nextFas1Question();
         }
 
-        /* ---------------- TAB 2: FAS 2 — GUIDAD GRAFAVLÄSNING ---------------- */
+        /* ---------------- TAB 2: FAS 2 — GUIDAD (Q1–Q5 GRAPH + Q6 ARBETSORDNING) ---------------- */
+        const fas2ProcedureSteps = [
+            { id: 'translate', text: 'Avgör vilket värde du har (x eller y) och vad du söker' },
+            { id: 'axis', text: 'Hitta värdet du har på rätt axel' },
+            { id: 'curve', text: 'Gå rakt ut till kurvan och markera punkten' },
+            { id: 'read', text: 'Gå rakt in till den andra axeln och läs av värdet du söker' },
+            { id: 'write', text: 'Skriv svaret med funktionsnotering' }
+        ];
+
         function generateNextFas2Question() {
+            if (g1Score === 5 && !g1MilestoneShown) {
+                loadG1OrderTask();
+                return;
+            }
+
+            document.getElementById('g1-order-workspace').classList.add('hidden');
+            document.getElementById('g1-graph-workspace').classList.remove('hidden');
+
             const type = (lastFas2Type === 'givenX') ? 'givenY' : 'givenX';
             lastFas2Type = type;
 
             const stageIndex = g1Score;
-            // Start with first quadrant positive numbers for the first 3 questions, then expand to all quadrants
-            const requireFirstQuadrant = stageIndex < 3;
+            const firstQuadrantOnly = (g1Score < 2);
             const fnNames = ['f', 'g', 'h'];
 
             let task, sig, attempts = 0;
             do {
                 attempts++;
                 const fnName = fnNames[Math.floor(Math.random() * fnNames.length)];
-                task = createFunctionTask(stageIndex, type, fnName, requireFirstQuadrant);
+                task = createFunctionTask(stageIndex, type, fnName, firstQuadrantOnly);
                 sig = `${task.expr}:${task.fullAns}`;
             } while (sig === lastFas2Signature && attempts < 20);
             lastFas2Signature = sig;
@@ -2147,6 +2300,7 @@
             g1Current = task;
             g1Step = 1;
             g1Answered = false;
+            g1FollowUpDone = false;
 
             const badge = document.getElementById('g1-curve-badge');
             badge.innerText = task.curveLabel;
@@ -2157,12 +2311,12 @@
             }
 
             document.getElementById('g1-prompt-title').innerText = g1Current.expr;
-            document.getElementById('g1-s1-num').innerText = fmtNum(g1Current.val);
 
             document.getElementById('g1-dyn-func-btn').innerText = `${g1Current.funcName}() =`;
             document.getElementById('g1-final-input').value = '';
             document.getElementById('g1-final-input').disabled = false;
             document.getElementById('g1-feedback-banner').classList.add('hidden');
+            document.getElementById('g1-followup-box').classList.add('hidden');
             document.getElementById('g1-milestone-banner').classList.add('hidden');
             document.getElementById('g1-next-row').classList.remove('hidden');
 
@@ -2175,30 +2329,31 @@
             g1S1Find = null;
             g1S1Given = null;
             g1Answered = false;
+            g1FollowUpDone = false;
 
             document.getElementById('g1-feedback-banner').classList.add('hidden');
+            document.getElementById('g1-followup-box').classList.add('hidden');
 
-            // Reset Step 1 toggle buttons
-            const base = "px-2.5 py-0.5 text-sm sm:text-base font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white hover:bg-indigo-600 hover:text-white transition mono";
-            document.getElementById('g1-s1-find-x').className = base;
-            document.getElementById('g1-s1-find-y').className = base + " border-l dark:border-slate-700 border-slate-300";
+            const base = "px-2.5 py-0.5 text-sm font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white hover:bg-indigo-600 hover:text-white transition mono";
             document.getElementById('g1-s1-given-x').className = base;
             document.getElementById('g1-s1-given-y').className = base + " border-l dark:border-slate-700 border-slate-300";
+            document.getElementById('g1-s1-find-x').className = base;
+            document.getElementById('g1-s1-find-y').className = base + " border-l dark:border-slate-700 border-slate-300";
 
-            // Reset Step 2-4 texts & badges (minimal, non-explicit)
-            document.getElementById('g1-step2-text').innerText = 'Klicka på det givna värdet på rätt axel';
-            document.getElementById('g1-step2-badge').innerText = '—';
-            document.getElementById('g1-step2-badge').className = 'text-xs font-bold px-2.5 py-0.5 rounded-md dark:bg-slate-800 bg-slate-200 dark:text-slate-300 text-slate-700 mono shrink-0';
+            const valInput = document.getElementById('g1-s1-val-input');
+            valInput.value = '';
+            valInput.disabled = false;
 
-            document.getElementById('g1-step3-badge').innerText = '—';
-            document.getElementById('g1-step3-badge').className = 'text-xs font-bold px-2.5 py-0.5 rounded-md dark:bg-slate-800 bg-slate-200 dark:text-slate-300 text-slate-700 mono shrink-0';
+            document.getElementById('g1-step1-check-btn').classList.remove('hidden');
+            document.getElementById('g1-step1-badge').classList.add('hidden');
+            document.getElementById('g1-step2-badge').classList.add('hidden');
+            document.getElementById('g1-step3-badge').classList.add('hidden');
+            document.getElementById('g1-step4-badge').classList.add('hidden');
 
-            document.getElementById('g1-step4-text').innerText = 'Klicka på motsatt axel för att läsa av svaret';
-            document.getElementById('g1-step4-badge').innerText = '—';
-            document.getElementById('g1-step4-badge').className = 'text-xs font-bold px-2.5 py-0.5 rounded-md dark:bg-slate-800 bg-slate-200 dark:text-slate-300 text-slate-700 mono shrink-0';
+            document.getElementById('g1-step2-text').innerText = 'Klicka på värdet du har på rätt axel';
+            document.getElementById('g1-step4-text').innerText = 'Klicka på den andra axeln för att läsa av svaret';
 
             document.getElementById('g1-graph-instruction').innerText = '1. Tolka frågan till höger';
-            document.getElementById('g1-canvas-hint').innerText = 'Välj vad uppgiften frågar efter i steg 1.';
 
             setG1StepState(1, 'active');
             setG1StepState(2, 'disabled');
@@ -2230,81 +2385,97 @@
             }
         }
 
-        // Step 1: Student answers what the question asks themselves
+        // Step 1: Student selects variables AND types the given value
         function selectG1Step1Slot(slot, letter) {
             if (!g1Current || g1Step !== 1) return;
 
             if (slot === 'find') g1S1Find = letter;
             else g1S1Given = letter;
 
-            const activeCls = "px-2.5 py-0.5 text-sm sm:text-base font-bold bg-indigo-600 text-white transition mono";
-            const inactiveLeft = "px-2.5 py-0.5 text-sm sm:text-base font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white hover:bg-indigo-600 hover:text-white transition mono";
+            const activeCls = "px-2.5 py-0.5 text-sm font-bold bg-indigo-600 text-white transition mono";
+            const inactiveLeft = "px-2.5 py-0.5 text-sm font-bold dark:bg-slate-950 bg-white text-slate-900 dark:text-white hover:bg-indigo-600 hover:text-white transition mono";
             const inactiveRight = inactiveLeft + " border-l dark:border-slate-700 border-slate-300";
-
-            document.getElementById('g1-s1-find-x').className = (g1S1Find === 'x') ? activeCls : inactiveLeft;
-            document.getElementById('g1-s1-find-y').className = (g1S1Find === 'y') ? activeCls + " border-l dark:border-slate-700 border-slate-300" : inactiveRight;
 
             document.getElementById('g1-s1-given-x').className = (g1S1Given === 'x') ? activeCls : inactiveLeft;
             document.getElementById('g1-s1-given-y').className = (g1S1Given === 'y') ? activeCls + " border-l dark:border-slate-700 border-slate-300" : inactiveRight;
 
-            if (g1S1Find && g1S1Given) {
-                const expectedFind = (g1Current.type === 'givenX') ? 'y' : 'x';
-                const expectedGiven = (g1Current.type === 'givenX') ? 'x' : 'y';
+            document.getElementById('g1-s1-find-x').className = (g1S1Find === 'x') ? activeCls : inactiveLeft;
+            document.getElementById('g1-s1-find-y').className = (g1S1Find === 'y') ? activeCls + " border-l dark:border-slate-700 border-slate-300" : inactiveRight;
 
-                if (g1S1Find === expectedFind && g1S1Given === expectedGiven) {
-                    document.getElementById('g1-feedback-banner').classList.add('hidden');
+            const rawVal = document.getElementById('g1-s1-val-input').value.trim();
+            if (!rawVal) {
+                document.getElementById('g1-s1-val-input').focus();
+            } else if (g1S1Find && g1S1Given) {
+                validateG1Step1();
+            }
+        }
 
-                    const winCls = "px-2.5 py-0.5 text-sm sm:text-base font-bold bg-emerald-500 text-slate-950 transition mono";
-                    const mutedLeft = "px-2.5 py-0.5 text-sm sm:text-base font-bold dark:bg-slate-950 bg-white text-slate-400 dark:text-slate-600 opacity-50 transition mono";
-                    const mutedRight = mutedLeft + " border-l dark:border-slate-700 border-slate-300";
+        function validateG1Step1() {
+            if (!g1Current || g1Step !== 1) return;
 
-                    document.getElementById('g1-s1-find-x').className = (expectedFind === 'x') ? winCls : mutedLeft;
-                    document.getElementById('g1-s1-find-y').className = (expectedFind === 'y') ? winCls + " border-l dark:border-slate-700 border-slate-300" : mutedRight;
-                    document.getElementById('g1-s1-given-x').className = (expectedGiven === 'x') ? winCls : mutedLeft;
-                    document.getElementById('g1-s1-given-y').className = (expectedGiven === 'y') ? winCls + " border-l dark:border-slate-700 border-slate-300" : mutedRight;
+            const expectedGiven = (g1Current.type === 'givenX') ? 'x' : 'y';
+            const expectedFind = (g1Current.type === 'givenX') ? 'y' : 'x';
+            const valInput = document.getElementById('g1-s1-val-input');
+            const parsedVal = parseFloat(toAsciiMinus(valInput.value.trim()));
 
-                    setG1StepState(1, 'completed');
-                    setG1StepState(2, 'active');
-                    g1Step = 2;
+            if (!g1S1Given || !g1S1Find || Number.isNaN(parsedVal)) {
+                showG1InlineError('Välj x eller y och fyll i talet från uppgiften.');
+                return;
+            }
 
-                    document.getElementById('g1-graph-instruction').innerText = '2. Klicka på det givna värdet på rätt axel';
-                    document.getElementById('g1-canvas-hint').innerText = 'Välj rätt axel och klicka på det givna värdet.';
-                    drawGame1Svg();
-                } else {
-                    showG1InlineError(g1Current.type === 'givenX'
-                        ? `Talet ${fmtNum(g1Current.val)} står i parentesen — då är x = ${fmtNum(g1Current.val)} givet och vi söker y.`
-                        : `Hela ${g1Current.funcName}(x) = ${fmtNum(g1Current.val)} ger y-värdet — då är y = ${fmtNum(g1Current.val)} givet och vi söker x.`);
-                }
+            if (g1S1Given === expectedGiven && g1S1Find === expectedFind && parsedVal === g1Current.val) {
+                document.getElementById('g1-feedback-banner').classList.add('hidden');
+                valInput.value = fmtNum(g1Current.val);
+                valInput.disabled = true;
+
+                document.getElementById('g1-step1-check-btn').classList.add('hidden');
+                const badge = document.getElementById('g1-step1-badge');
+                badge.innerText = `${expectedGiven} = ${fmtNum(g1Current.val)}`;
+                badge.classList.remove('hidden');
+
+                const winCls = "px-2.5 py-0.5 text-sm font-bold bg-emerald-500 text-slate-950 transition mono";
+                const mutedLeft = "px-2.5 py-0.5 text-sm font-bold dark:bg-slate-950 bg-white text-slate-400 dark:text-slate-600 opacity-50 transition mono";
+                const mutedRight = mutedLeft + " border-l dark:border-slate-700 border-slate-300";
+
+                document.getElementById('g1-s1-given-x').className = (expectedGiven === 'x') ? winCls : mutedLeft;
+                document.getElementById('g1-s1-given-y').className = (expectedGiven === 'y') ? winCls + " border-l dark:border-slate-700 border-slate-300" : mutedRight;
+                document.getElementById('g1-s1-find-x').className = (expectedFind === 'x') ? winCls : mutedLeft;
+                document.getElementById('g1-s1-find-y').className = (expectedFind === 'y') ? winCls + " border-l dark:border-slate-700 border-slate-300" : mutedRight;
+
+                setG1StepState(1, 'completed');
+                setG1StepState(2, 'active');
+                g1Step = 2;
+
+                document.getElementById('g1-graph-instruction').innerText = '2. Klicka på värdet du har på rätt axel';
+                drawGame1Svg();
+            } else {
+                showG1InlineError('Försök igen.');
             }
         }
 
         // Step 2: Student decides which axis and clicks the given value themselves
         function handleG1AxisTickClick(axis, val) {
             if (!g1Current || g1Step !== 2) return;
-            if (axis !== g1Current.targetAxis) {
-                showG1InlineError(`Du klickade på ${axis}-axeln, men det är ${g1Current.targetAxis}-värdet som är givet.`);
-                return;
+            if (axis === g1Current.targetAxis && val === g1Current.val) {
+                document.getElementById('g1-feedback-banner').classList.add('hidden');
+                const badge = document.getElementById('g1-step2-badge');
+                badge.innerText = `${axis} = ${fmtNum(val)}`;
+                badge.classList.remove('hidden');
+
+                setG1StepState(2, 'completed');
+                setG1StepState(3, 'active');
+                g1Step = 3;
+
+                document.getElementById('g1-graph-instruction').innerText = '3. Klicka på punkten på kurvan';
+                drawGame1Svg();
+            } else if (axis !== g1Current.targetAxis) {
+                showG1InlineError(`Fel axel. Du startar på ${g1Current.targetAxis}-axeln.`);
+            } else {
+                showG1InlineError(`Du klickade på ${fmtNum(val)}, men du har ${g1Current.targetAxis} = ${fmtNum(g1Current.val)}.`);
             }
-            if (val !== g1Current.val) {
-                showG1InlineError(`Du klickade på ${fmtNum(val)}, men det givna värdet är ${fmtNum(g1Current.val)}.`);
-                return;
-            }
-
-            document.getElementById('g1-feedback-banner').classList.add('hidden');
-            const badge = document.getElementById('g1-step2-badge');
-            badge.innerText = `${g1Current.targetAxis} = ${fmtNum(val)}`;
-            badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-md bg-emerald-500 text-slate-950 mono shrink-0';
-
-            setG1StepState(2, 'completed');
-            setG1StepState(3, 'active');
-            g1Step = 3;
-
-            document.getElementById('g1-graph-instruction').innerText = '3. Klicka på punkten på kurvan för att dra en linje dit';
-            document.getElementById('g1-canvas-hint').innerText = 'Klicka på punkten på kurvan för att dra en linje dit.';
-            drawGame1Svg();
         }
 
-        // Step 3: Click the curve point to connect the first line
+        // Step 3: Click the curve point to draw a line there
         function handleG1CurvePointClick() {
             if (!g1Current || g1Step !== 3) return;
             document.getElementById('g1-feedback-banner').classList.add('hidden');
@@ -2314,15 +2485,14 @@
 
             const badge = document.getElementById('g1-step3-badge');
             badge.innerText = `(${fmtNum(px)}, ${fmtNum(py)})`;
-            badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-md bg-emerald-500 text-slate-950 mono shrink-0';
+            badge.classList.remove('hidden');
 
             setG1StepState(3, 'completed');
             setG1StepState(4, 'active');
             g1Step = 4;
 
             const oppAxisName = g1Current.targetAxis === 'x' ? 'y-axeln' : 'x-axeln';
-            document.getElementById('g1-graph-instruction').innerText = `4. Klicka på ${oppAxisName} för att läsa av`;
-            document.getElementById('g1-canvas-hint').innerText = `Gå rakt in till ${oppAxisName} och klicka på värdet.`;
+            document.getElementById('g1-graph-instruction').innerText = `4. Klicka på ${oppAxisName}`;
             drawGame1Svg();
         }
 
@@ -2335,19 +2505,17 @@
                 const oppVar = g1Current.type === 'givenX' ? 'y' : 'x';
                 const badge = document.getElementById('g1-step4-badge');
                 badge.innerText = `${oppVar} = ${fmtNum(val)}`;
-                badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-md bg-emerald-500 text-slate-950 mono shrink-0';
+                badge.classList.remove('hidden');
 
                 setG1StepState(4, 'completed');
                 setG1StepState(5, 'active');
                 g1Step = 5;
 
-                document.getElementById('g1-graph-instruction').innerText = '5. Skriv svaret i rutan till höger';
-                document.getElementById('g1-canvas-hint').innerText = 'Skriv svaret med funktionsnotering.';
+                document.getElementById('g1-graph-instruction').innerText = '5. Skriv svaret';
                 drawGame1Svg();
                 document.getElementById('g1-final-input').focus();
             } else {
-                const oppAxisName = g1Current.targetAxis === 'x' ? 'y-axeln' : 'x-axeln';
-                showG1InlineError(`Följ linjen rakt från punkten på kurvan till ${oppAxisName}.`);
+                showG1InlineError('Följ linjen rakt till den andra axeln.');
             }
         }
 
@@ -2355,7 +2523,7 @@
             const banner = document.getElementById('g1-feedback-banner');
             const txt = document.getElementById('g1-feedback-text');
             document.getElementById('g1-next-row').classList.add('hidden');
-            banner.className = "dark:bg-rose-950/90 bg-rose-100 border border-rose-500 rounded-xl px-3 py-2 text-sm space-y-1 dark:text-rose-200 text-rose-900 shrink-0";
+            banner.className = "dark:bg-rose-950/90 bg-rose-100 border border-rose-500 rounded-xl px-3 py-2 text-sm flex items-center justify-between gap-2 dark:text-rose-200 text-rose-900 shrink-0";
             txt.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-500 mr-1"></i> ${message}`;
             banner.classList.remove('hidden');
         }
@@ -2396,25 +2564,194 @@
 
             if (isCorrect) {
                 g1Answered = true;
-                g1Score++;
+                g1FollowUpDone = false;
                 input.disabled = true;
                 input.blur();
-                document.getElementById('g1-score').innerText = `Framsteg: ${g1Score} / ${g1TotalTarget}`;
 
                 setG1StepState(5, 'completed');
-                banner.className = "dark:bg-emerald-950/90 bg-emerald-100 border border-emerald-500 rounded-xl px-3 py-2 text-sm space-y-1.5 dark:text-emerald-200 text-emerald-900 shrink-0";
+                banner.className = "dark:bg-emerald-950/90 bg-emerald-100 border border-emerald-500 rounded-xl px-3 py-2 text-sm flex items-center justify-between gap-2 dark:text-emerald-200 text-emerald-900 shrink-0";
                 txt.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400"></i> Rätt! <strong class="font-bold mono">${g1Current.fullAns}</strong>`;
+                nextRow.classList.add('hidden');
 
-                if (g1Score >= g1TotalTarget && !g1MilestoneShown) {
-                    unlockPhase3();
-                    showFas2Milestone();
-                } else {
-                    nextRow.classList.remove('hidden');
-                }
+                showG1FollowUp();
             } else {
                 nextRow.classList.add('hidden');
-                banner.className = "dark:bg-rose-950/90 bg-rose-100 border border-rose-500 rounded-xl px-3 py-2 text-sm space-y-1 dark:text-rose-200 text-rose-900 shrink-0";
-                txt.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 dark:text-rose-400"></i> Skriv hela noteringen, t.ex. <span class="bg-rose-200/50 dark:bg-rose-900/50 px-2 py-0.5 rounded font-bold mono">${g1Current.fullAns}</span>`;
+                banner.className = "dark:bg-rose-950/90 bg-rose-100 border border-rose-500 rounded-xl px-3 py-2 text-sm flex items-center justify-between gap-2 dark:text-rose-200 text-rose-900 shrink-0";
+                txt.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 dark:text-rose-400"></i> Rätt format: <span class="bg-rose-200/50 dark:bg-rose-900/50 px-2 py-0.5 rounded font-bold mono">${g1Current.fullAns}</span>`;
+            }
+        }
+
+        function showG1FollowUp() {
+            const xVal = g1Current.type === 'givenX' ? g1Current.val : g1Current.numericAns;
+            const yVal = g1Current.type === 'givenX' ? g1Current.numericAns : g1Current.val;
+            const fn = g1Current.funcName;
+
+            document.getElementById('g1-fu-text').innerHTML =
+                `<strong class="mono">${fn}(${fmtNum(xVal)}) = ${fmtNum(yVal)}</strong> utläses "<strong class="mono">${fn} av ${fmtNum(xVal)} är ${fmtNum(yVal)}</strong>" och betyder att när`;
+
+            const fuX = document.getElementById('g1-fu-x');
+            const fuY = document.getElementById('g1-fu-y');
+            const fuBtn = document.getElementById('g1-fu-btn');
+
+            fuX.value = '';
+            fuY.value = '';
+            fuX.disabled = false;
+            fuY.disabled = false;
+            fuX.className = "w-11 dark:bg-slate-950 bg-white border dark:border-slate-700 border-slate-300 dark:text-white text-slate-900 font-bold text-sm rounded-md px-1 py-0.5 text-center outline-none focus:border-indigo-500 mono";
+            fuY.className = "w-11 dark:bg-slate-950 bg-white border dark:border-slate-700 border-slate-300 dark:text-white text-slate-900 font-bold text-sm rounded-md px-1 py-0.5 text-center outline-none focus:border-indigo-500 mono";
+            fuBtn.classList.remove('hidden');
+
+            document.getElementById('g1-followup-box').classList.remove('hidden');
+            fuX.focus();
+        }
+
+        function checkG1FollowUp() {
+            if (!g1Current || !g1Answered || g1FollowUpDone) return;
+            const expectedX = g1Current.type === 'givenX' ? g1Current.val : g1Current.numericAns;
+            const expectedY = g1Current.type === 'givenX' ? g1Current.numericAns : g1Current.val;
+
+            const fuX = document.getElementById('g1-fu-x');
+            const fuY = document.getElementById('g1-fu-y');
+            const valX = parseFloat(toAsciiMinus(fuX.value.trim()));
+            const valY = parseFloat(toAsciiMinus(fuY.value.trim()));
+
+            if (valX === expectedX && valY === expectedY) {
+                g1FollowUpDone = true;
+                g1Score++;
+                document.getElementById('g1-score').innerText = `${g1Score} / ${g1TotalTarget}`;
+
+                fuX.value = fmtNum(expectedX);
+                fuY.value = fmtNum(expectedY);
+                fuX.disabled = true;
+                fuY.disabled = true;
+                fuX.blur();
+                fuY.blur();
+
+                const okCls = "w-11 bg-emerald-500 text-slate-950 border border-emerald-600 font-bold text-sm rounded-md px-1 py-0.5 text-center mono";
+                fuX.className = okCls;
+                fuY.className = okCls;
+                document.getElementById('g1-fu-btn').classList.add('hidden');
+                document.getElementById('g1-next-row').classList.remove('hidden');
+            } else {
+                if (valX !== expectedX) {
+                    fuX.className = "w-11 dark:bg-rose-950 bg-rose-100 border-2 border-rose-500 dark:text-rose-200 text-rose-900 font-bold text-sm rounded-md px-1 py-0.5 text-center outline-none mono";
+                    fuX.focus();
+                } else {
+                    fuX.className = "w-11 dark:bg-slate-950 bg-white border border-emerald-500 dark:text-white text-slate-900 font-bold text-sm rounded-md px-1 py-0.5 text-center outline-none mono";
+                    fuY.className = "w-11 dark:bg-rose-950 bg-rose-100 border-2 border-rose-500 dark:text-rose-200 text-rose-900 font-bold text-sm rounded-md px-1 py-0.5 text-center outline-none mono";
+                    fuY.focus();
+                }
+            }
+        }
+
+        /* --- Fas 2 Question 6 of 6: Click-to-Order Procedural Sequencing --- */
+        function loadG1OrderTask() {
+            document.getElementById('g1-graph-workspace').classList.add('hidden');
+            document.getElementById('g1-order-workspace').classList.remove('hidden');
+
+            const badge = document.getElementById('g1-curve-badge');
+            badge.innerText = 'Arbetsgång';
+            badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-700';
+
+            g1OrderSteps = shuffleArray(fas2ProcedureSteps);
+            g1OrderPlaced = [];
+            g1OrderSolved = false;
+            g1Answered = false;
+            g1FollowUpDone = false;
+
+            document.getElementById('g1-order-feedback').innerHTML = '';
+            document.getElementById('g1-order-check-btn').classList.remove('hidden');
+            document.getElementById('g1-milestone-banner').classList.add('hidden');
+
+            renderG1OrderUI();
+        }
+
+        function resetG1OrderTask() {
+            if (g1OrderSolved) return;
+            g1OrderPlaced = [];
+            document.getElementById('g1-order-feedback').innerHTML = '';
+            renderG1OrderUI();
+        }
+
+        function pickG1OrderStep(stepId) {
+            if (g1OrderSolved) return;
+            if (g1OrderPlaced.includes(stepId)) return;
+            g1OrderPlaced.push(stepId);
+            document.getElementById('g1-order-feedback').innerHTML = '';
+            renderG1OrderUI();
+        }
+
+        function removeG1OrderSlot(slotIdx) {
+            if (g1OrderSolved) return;
+            if (slotIdx < g1OrderPlaced.length) {
+                g1OrderPlaced.splice(slotIdx, 1);
+                document.getElementById('g1-order-feedback').innerHTML = '';
+                renderG1OrderUI();
+            }
+        }
+
+        function renderG1OrderUI() {
+            const poolEl = document.getElementById('g1-order-pool');
+            const slotsEl = document.getElementById('g1-order-slots');
+            if (!poolEl || !slotsEl) return;
+
+            poolEl.innerHTML = g1OrderSteps.map(step => {
+                const isPlaced = g1OrderPlaced.includes(step.id);
+                if (isPlaced) {
+                    return `<div class="px-3.5 py-2.5 rounded-xl border dark:border-slate-800 border-slate-200 dark:bg-slate-900/40 bg-slate-100/60 text-slate-400 dark:text-slate-600 text-sm font-medium opacity-40 select-none">${step.text}</div>`;
+                }
+                return `<button type="button" onclick="pickG1OrderStep('${step.id}')" class="w-full text-left px-3.5 py-2.5 rounded-xl border-2 dark:border-slate-700 border-slate-300 dark:bg-slate-900 bg-slate-50 hover:border-indigo-500 dark:text-slate-100 text-slate-900 text-sm font-medium transition shadow-sm">${step.text}</button>`;
+            }).join('');
+
+            let slotsHtml = '';
+            for (let i = 0; i < 5; i++) {
+                const stepId = g1OrderPlaced[i];
+                const stepObj = fas2ProcedureSteps.find(s => s.id === stepId);
+                if (stepObj) {
+                    const slotStyle = g1OrderSolved
+                        ? "border-emerald-500 bg-emerald-500/15 dark:text-emerald-200 text-emerald-950"
+                        : "border-indigo-500 dark:bg-indigo-950/50 bg-indigo-50 dark:text-white text-slate-900 hover:border-rose-400 cursor-pointer";
+                    slotsHtml += `
+                        <div onclick="removeG1OrderSlot(${i})" class="px-3.5 py-2 rounded-xl border-2 ${slotStyle} text-sm font-medium flex items-center gap-2.5 transition">
+                            <span class="w-5 h-5 rounded-full ${g1OrderSolved ? 'bg-emerald-500 text-slate-950' : 'bg-indigo-600 text-white'} text-xs flex items-center justify-center font-bold shrink-0">${i + 1}</span>
+                            <span>${stepObj.text}</span>
+                        </div>
+                    `;
+                } else {
+                    slotsHtml += `
+                        <div class="px-3.5 py-2 rounded-xl border-2 border-dashed dark:border-slate-800 border-slate-300 dark:bg-slate-900/30 bg-slate-50/50 text-slate-400 dark:text-slate-600 text-sm flex items-center gap-2.5">
+                            <span class="w-5 h-5 rounded-full dark:bg-slate-800 bg-slate-200 text-slate-500 text-xs flex items-center justify-center font-bold shrink-0">${i + 1}</span>
+                            <span>Steg ${i + 1}</span>
+                        </div>
+                    `;
+                }
+            }
+            slotsEl.innerHTML = slotsHtml;
+        }
+
+        function checkG1OrderTask() {
+            if (g1OrderSolved) return;
+            const fb = document.getElementById('g1-order-feedback');
+
+            if (g1OrderPlaced.length < 5) {
+                fb.innerHTML = `<span class="text-rose-600 dark:text-rose-400"><i class="fa-solid fa-circle-xmark mr-1"></i> Placera alla 5 steg först.</span>`;
+                return;
+            }
+
+            const isCorrect = fas2ProcedureSteps.every((step, idx) => g1OrderPlaced[idx] === step.id);
+
+            if (isCorrect) {
+                g1OrderSolved = true;
+                g1Score = 6;
+                document.getElementById('g1-score').innerText = `${g1Score} / ${g1TotalTarget}`;
+                document.getElementById('g1-order-check-btn').classList.add('hidden');
+                fb.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i> Rätt ordning!</span>`;
+                renderG1OrderUI();
+
+                unlockPhase3();
+                showFas2Milestone();
+            } else {
+                fb.innerHTML = `<span class="text-rose-600 dark:text-rose-400"><i class="fa-solid fa-circle-xmark mr-1"></i> Inte riktigt rätt ordning. Klicka på ett steg till höger för att flytta tillbaka det.</span>`;
             }
         }
 
@@ -2456,24 +2793,20 @@
 
             let extra = '';
 
-            // STEP 2: Both x-axis and y-axis ticks are clickable so student decides where to click
+            // STEP 2: Clickable integer tick targets along BOTH axes
             if (g1Step === 2) {
                 for (let v = -6; v <= 6; v++) {
                     if (v === 0) continue;
-                    // x-axis tick
-                    const txX = toPxX(v);
                     extra += `
                         <g class="svg-click-target" onclick="handleG1AxisTickClick('x', ${v})">
-                            <circle cx="${txX.toFixed(1)}" cy="${oy.toFixed(1)}" r="10" fill="transparent" />
-                            <circle cx="${txX.toFixed(1)}" cy="${oy.toFixed(1)}" r="4.2" fill="#0284c7" stroke="#ffffff" stroke-width="1.5" />
+                            <circle cx="${toPxX(v).toFixed(1)}" cy="${oy.toFixed(1)}" r="9" fill="transparent" />
+                            <circle cx="${toPxX(v).toFixed(1)}" cy="${oy.toFixed(1)}" r="3.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.3" />
                         </g>
                     `;
-                    // y-axis tick
-                    const tyY = toPxY(v);
                     extra += `
                         <g class="svg-click-target" onclick="handleG1AxisTickClick('y', ${v})">
-                            <circle cx="${ox.toFixed(1)}" cy="${tyY.toFixed(1)}" r="10" fill="transparent" />
-                            <circle cx="${ox.toFixed(1)}" cy="${tyY.toFixed(1)}" r="4.2" fill="#e11d48" stroke="#ffffff" stroke-width="1.5" />
+                            <circle cx="${ox.toFixed(1)}" cy="${toPxY(v).toFixed(1)}" r="9" fill="transparent" />
+                            <circle cx="${ox.toFixed(1)}" cy="${toPxY(v).toFixed(1)}" r="3.8" fill="#e11d48" stroke="#ffffff" stroke-width="1.3" />
                         </g>
                     `;
                 }
@@ -2511,7 +2844,7 @@
                 `;
             }
 
-            // STEP 4: Opposite axis clickable ticks (-6..6) + faint perpendicular ray
+            // STEP 4: Opposite axis clickable ticks (-6..6)
             if (g1Step === 4) {
                 const oppAxis = g1Current.targetAxis === 'x' ? 'y' : 'x';
                 const cPx = toPxX(curveX);
@@ -2554,7 +2887,7 @@
             });
         }
 
-        /* ---------------- TAB 3: FAS 3 — 3. DIREKT (NO HELPER LINES) ---------------- */
+        /* ---------------- TAB 3: FAS 3 — 3. DIREKT ---------------- */
         function generateNextPractice() {
             const type = (lastFas3Type === 'givenX') ? 'givenY' : 'givenX';
             lastFas3Type = type;
@@ -2583,6 +2916,7 @@
             };
 
             pAnswered = false;
+            pFollowUpDone = false;
 
             const badge = document.getElementById('p-curve-badge');
             badge.innerText = task.curveLabel;
@@ -2593,6 +2927,7 @@
             }
 
             document.getElementById('p-next-banner').classList.add('hidden');
+            document.getElementById('p-followup-box').classList.add('hidden');
             document.getElementById('p-handoff-banner').classList.add('hidden');
             document.getElementById('p-revert-banner').classList.add('hidden');
             document.getElementById('p-next-row').classList.remove('hidden');
@@ -2644,32 +2979,96 @@
 
             if (isCorrect) {
                 pAnswered = true;
-                pScore++;
+                pFollowUpDone = false;
                 pConsecutiveErrors = 0;
                 input.disabled = true;
                 input.blur();
-                document.getElementById('p-score').innerText = `Klarade: ${pScore} / 6`;
 
-                banner.className = "dark:bg-emerald-950/80 bg-emerald-100 border border-emerald-500 rounded-xl p-3 text-sm dark:text-emerald-200 text-emerald-900 space-y-1.5 shrink-0";
-                msg.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400"></i> Rätt! (<strong class="font-bold mono">${pCurrent.ansStr}</strong>)`;
+                banner.className = "dark:bg-emerald-950/80 bg-emerald-100 border border-emerald-500 rounded-xl p-3 text-sm dark:text-emerald-200 text-emerald-900 flex items-center justify-between gap-2 shrink-0";
+                msg.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400"></i> Rätt svar! (<strong class="font-bold mono">${pCurrent.ansStr}</strong>)`;
                 banner.classList.remove('hidden');
                 revertBanner.classList.add('hidden');
+                nextRow.classList.add('hidden');
 
-                if (pScore >= 6 && !pMilestoneShown) {
-                    unlockPhase4();
-                    showFas3Milestone();
-                } else {
-                    nextRow.classList.remove('hidden');
-                }
+                showPracticeFollowUp();
             } else {
                 pConsecutiveErrors++;
-                banner.className = "dark:bg-rose-950/80 bg-rose-100 border border-rose-500 rounded-xl p-3 text-sm dark:text-rose-200 text-rose-900 space-y-1.5 shrink-0";
-                msg.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 dark:text-rose-400"></i> Skriv hela noteringen, t.ex. <span class="bg-rose-200/50 dark:bg-rose-900/50 px-2 py-0.5 rounded font-bold mono">${pCurrent.ansStr}</span>`;
+                banner.className = "dark:bg-rose-950/80 bg-rose-100 border border-rose-500 rounded-xl p-3 text-sm dark:text-rose-200 text-rose-900 flex items-center justify-between gap-2 shrink-0";
+                msg.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 dark:text-rose-400"></i> Rätt format: <span class="bg-rose-200/50 dark:bg-rose-900/50 px-2 py-0.5 rounded font-bold mono">${pCurrent.ansStr}</span>`;
                 banner.classList.remove('hidden');
                 nextRow.classList.add('hidden');
 
                 if (pConsecutiveErrors >= 2) {
                     revertBanner.classList.remove('hidden');
+                }
+            }
+        }
+
+        function showPracticeFollowUp() {
+            const xVal = pCurrent.type === 'givenX' ? pCurrent.val : pCurrent.ansNum;
+            const yVal = pCurrent.type === 'givenX' ? pCurrent.ansNum : pCurrent.val;
+            const fn = pCurrent.funcName;
+
+            document.getElementById('p-fu-text').innerHTML =
+                `<strong class="mono">${fn}(${fmtNum(xVal)}) = ${fmtNum(yVal)}</strong> utläses "<strong class="mono">${fn} av ${fmtNum(xVal)} är ${fmtNum(yVal)}</strong>" och betyder att när`;
+
+            const fuX = document.getElementById('p-fu-x');
+            const fuY = document.getElementById('p-fu-y');
+            const fuBtn = document.getElementById('p-fu-btn');
+
+            fuX.value = '';
+            fuY.value = '';
+            fuX.disabled = false;
+            fuY.disabled = false;
+            fuX.className = "w-11 dark:bg-slate-950 bg-white border dark:border-slate-700 border-slate-300 dark:text-white text-slate-900 font-bold text-sm rounded-md px-1 py-0.5 text-center outline-none focus:border-indigo-500 mono";
+            fuY.className = "w-11 dark:bg-slate-950 bg-white border dark:border-slate-700 border-slate-300 dark:text-white text-slate-900 font-bold text-sm rounded-md px-1 py-0.5 text-center outline-none focus:border-indigo-500 mono";
+            fuBtn.classList.remove('hidden');
+
+            document.getElementById('p-followup-box').classList.remove('hidden');
+            fuX.focus();
+        }
+
+        function checkPracticeFollowUp() {
+            if (!pCurrent || !pAnswered || pFollowUpDone) return;
+            const expectedX = pCurrent.type === 'givenX' ? pCurrent.val : pCurrent.ansNum;
+            const expectedY = pCurrent.type === 'givenX' ? pCurrent.ansNum : pCurrent.val;
+
+            const fuX = document.getElementById('p-fu-x');
+            const fuY = document.getElementById('p-fu-y');
+            const valX = parseFloat(toAsciiMinus(fuX.value.trim()));
+            const valY = parseFloat(toAsciiMinus(fuY.value.trim()));
+
+            if (valX === expectedX && valY === expectedY) {
+                pFollowUpDone = true;
+                pScore++;
+                document.getElementById('p-score').innerText = `${pScore} / 6`;
+
+                fuX.value = fmtNum(expectedX);
+                fuY.value = fmtNum(expectedY);
+                fuX.disabled = true;
+                fuY.disabled = true;
+                fuX.blur();
+                fuY.blur();
+
+                const okCls = "w-11 bg-emerald-500 text-slate-950 border border-emerald-600 font-bold text-sm rounded-md px-1 py-0.5 text-center mono";
+                fuX.className = okCls;
+                fuY.className = okCls;
+                document.getElementById('p-fu-btn').classList.add('hidden');
+
+                if (pScore >= 6 && !pMilestoneShown) {
+                    unlockPhase4();
+                    showFas3Milestone();
+                } else {
+                    document.getElementById('p-next-row').classList.remove('hidden');
+                }
+            } else {
+                if (valX !== expectedX) {
+                    fuX.className = "w-11 dark:bg-rose-950 bg-rose-100 border-2 border-rose-500 dark:text-rose-200 text-rose-900 font-bold text-sm rounded-md px-1 py-0.5 text-center outline-none mono";
+                    fuX.focus();
+                } else {
+                    fuX.className = "w-11 dark:bg-slate-950 bg-white border border-emerald-500 dark:text-white text-slate-900 font-bold text-sm rounded-md px-1 py-0.5 text-center outline-none mono";
+                    fuY.className = "w-11 dark:bg-rose-950 bg-rose-100 border-2 border-rose-500 dark:text-rose-200 text-rose-900 font-bold text-sm rounded-md px-1 py-0.5 text-center outline-none mono";
+                    fuY.focus();
                 }
             }
         }
@@ -2744,19 +3143,15 @@
             const kShift = a > 0 ? (Math.floor(Math.random() * 3) - 5) : (Math.floor(Math.random() * 3) + 3);
             const targetY = a * Math.pow(r1 - hShift, 2) + kShift;
 
-            const fnLabel = `h(x)`;
-
             f5CurrentProblem = {
                 type: 'parabola_dual',
                 exprHtml: `Lös ekvationen <span class="mono">h(x) = ${fmtNum(targetY)}</span>`,
-                desc: `Ange alla lösningar:`,
-                curves: [{ key: 'h', eval: (x) => a * Math.pow(x - hShift, 2) + kShift, color: '#0284c7', label: fnLabel }],
+                curves: [{ key: 'h', isLinear: false, eval: (x) => a * Math.pow(x - hShift, 2) + kShift, color: '#0284c7', label: `h(x)` }],
                 roots: [r1, r2],
                 ansStr: `x₁ = ${fmtNum(r1)} och x₂ = ${fmtNum(r2)}`
             };
 
             document.getElementById('f5-title').innerHTML = f5CurrentProblem.exprHtml;
-            document.getElementById('f5-prompt-desc').innerText = f5CurrentProblem.desc;
 
             document.getElementById('f5-composite-workflow').classList.add('hidden');
             document.getElementById('f5-standard-workflow').classList.remove('hidden');
@@ -2797,26 +3192,24 @@
             f5CurrentProblem = {
                 type: 'composite',
                 exprHtml: `Bestäm <span class="mono">g(f(${fmtNum(inputX)}))</span>`,
-                desc: `Beräkna stegvis med hjälp av graferna:`,
                 inputX: inputX,
                 innerVal: innerVal,
                 wrongInnerVal: wrongInnerVal,
                 finalAns: finalAns,
                 curves: [
-                    { key: 'f', eval: (x) => f_k * x + f_m, color: '#0284c7', labelX: -3.2, label: `f(x)` },
-                    { key: 'g', eval: (x) => x * x + g_c, color: '#d97706', labelX: 2.1, label: `g(x)` }
+                    { key: 'f', isLinear: true, eval: (x) => f_k * x + f_m, color: '#0284c7', label: `f(x)` },
+                    { key: 'g', isLinear: false, eval: (x) => x * x + g_c, color: '#d97706', labelX: 2.1, label: `g(x)` }
                 ],
                 ansStr: `g(f(${fmtNum(inputX)})) = ${fmtNum(finalAns)}`
             };
 
             document.getElementById('f5-title').innerHTML = f5CurrentProblem.exprHtml;
-            document.getElementById('f5-prompt-desc').innerText = f5CurrentProblem.desc;
 
             document.getElementById('f5-standard-workflow').classList.add('hidden');
             document.getElementById('f5-submit-btn').classList.add('hidden');
             document.getElementById('f5-composite-workflow').classList.remove('hidden');
 
-            document.getElementById('f5-cstep1-label').innerText = `Steg 1: Bestäm inre värdet f(${fmtNum(inputX)})`;
+            document.getElementById('f5-cstep1-label').innerText = `Steg 1: Bestäm f(${fmtNum(inputX)})`;
             document.getElementById('f5-cstep1-prefix').innerText = `f(${fmtNum(inputX)}) =`;
 
             const step1Box = document.getElementById('f5-comp-step1');
@@ -2851,9 +3244,9 @@
             } else {
                 errBanner.classList.remove('hidden');
                 if (val === p.wrongInnerVal) {
-                    errText.innerHTML = `Du läste av på <strong class="font-semibold">g(x)</strong>. Börja med den inre funktionen <strong class="font-semibold">f(x)</strong>.`;
+                    errText.innerHTML = `Läs av på <strong class="font-semibold">f(x)</strong> (blå linjen) först.`;
                 } else {
-                    errText.innerHTML = `Läs av x = ${fmtNum(p.inputX)} på linjen f(x).`;
+                    errText.innerHTML = `Läs av x = ${fmtNum(p.inputX)} på f(x).`;
                 }
             }
         }
@@ -2872,18 +3265,16 @@
 
             f5CurrentProblem = {
                 type: 'equality',
-                exprHtml: `Lös ekvationen <span class="dark:text-amber-400 text-amber-600 font-bold mono">f(x) = g(x)</span>`,
-                desc: `Läs av skärningspunktens x-värde:`,
+                exprHtml: `För vilket x gäller: <span class="dark:text-amber-400 text-amber-600 font-bold mono">f(x) = g(x)</span>`,
                 roots: [targetX],
                 curves: [
-                    { key: 'f', eval: (x) => x + m1, color: '#0284c7', labelX: -3.2, label: `f(x)` },
-                    { key: 'g', eval: (x) => -x + m2, color: '#e11d48', labelX: 2.5, label: `g(x)` }
+                    { key: 'f', isLinear: true, eval: (x) => x + m1, color: '#0284c7', label: `f(x)` },
+                    { key: 'g', isLinear: true, eval: (x) => -x + m2, color: '#e11d48', label: `g(x)` }
                 ],
                 ansStr: `x = ${fmtNum(targetX)}`
             };
 
             document.getElementById('f5-title').innerHTML = f5CurrentProblem.exprHtml;
-            document.getElementById('f5-prompt-desc').innerText = f5CurrentProblem.desc;
 
             document.getElementById('f5-composite-workflow').classList.add('hidden');
             document.getElementById('f5-standard-workflow').classList.remove('hidden');
@@ -2954,8 +3345,8 @@
                     if (el) { el.disabled = true; el.blur(); }
                 });
 
-                document.getElementById('f5-score').innerText = `Klarade: ${f5Score} / 6`;
-                banner.className = "dark:bg-emerald-950/80 bg-emerald-100 border border-emerald-500 rounded-xl p-2.5 text-sm dark:text-emerald-200 text-emerald-900 space-y-1.5 shrink-0";
+                document.getElementById('f5-score').innerText = `${f5Score} / 6`;
+                banner.className = "dark:bg-emerald-950/80 bg-emerald-100 border border-emerald-500 rounded-xl p-2.5 text-sm dark:text-emerald-200 text-emerald-900 flex items-center justify-between gap-2 shrink-0";
                 msg.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400"></i> Rätt! <strong class="font-bold mono">${q.ansStr}</strong>`;
 
                 if (f5Score >= 6 && !f5MilestoneShown) {
@@ -2966,12 +3357,12 @@
                     nextBtn.className = "bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-3.5 py-1 rounded-lg text-sm transition shadow flex items-center gap-1.5 cursor-pointer opacity-100";
                 }
             } else {
-                banner.className = "dark:bg-rose-950/80 bg-rose-100 border border-rose-500 rounded-xl p-2.5 text-sm space-y-1.5 dark:text-rose-200 text-rose-900 shrink-0";
+                banner.className = "dark:bg-rose-950/80 bg-rose-100 border border-rose-500 rounded-xl p-2.5 text-sm flex items-center justify-between gap-2 dark:text-rose-200 text-rose-900 shrink-0";
                 
                 if (q.type === 'parabola_dual' && !isF5SecondInputActive) {
-                    msg.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 dark:text-rose-400"></i> Klicka på 'Lägg till en andra lösning'.`;
+                    msg.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 dark:text-rose-400"></i> Glöm inte den andra roten.`;
                 } else {
-                    msg.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 dark:text-rose-400"></i> Rätt svar: <span class="bg-rose-200/50 dark:bg-rose-900/50 px-2 py-0.5 rounded font-bold mono">${q.ansStr}</span>`;
+                    msg.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 dark:text-rose-400"></i> Rätt format: <span class="bg-rose-200/50 dark:bg-rose-900/50 px-2 py-0.5 rounded font-bold mono">${q.ansStr}</span>`;
                 }
 
                 nextBtn.disabled = true;
@@ -3050,6 +3441,14 @@
             const spacedIds = ['g1-final-input', 'p-answer-input', 'f5-input-x1', 'f5-input-x2', 'f5-input-cstep1', 'f5-input-cstep2'];
             spacedIds.forEach(attachSmartMathInput);
 
+            document.getElementById('g1-s1-val-input').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    validateG1Step1();
+                }
+            });
+
             document.getElementById('g1-final-input').addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
                     e.preventDefault();
@@ -3058,11 +3457,43 @@
                 }
             });
 
+            document.getElementById('g1-fu-x').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    document.getElementById('g1-fu-y').focus();
+                }
+            });
+
+            document.getElementById('g1-fu-y').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    checkG1FollowUp();
+                }
+            });
+
             document.getElementById('p-answer-input').addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
                     e.preventDefault();
                     e.stopPropagation();
                     checkPracticeAnswer();
+                }
+            });
+
+            document.getElementById('p-fu-x').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    document.getElementById('p-fu-y').focus();
+                }
+            });
+
+            document.getElementById('p-fu-y').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    checkPracticeFollowUp();
                 }
             });
 
